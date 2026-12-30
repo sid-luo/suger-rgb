@@ -7,13 +7,16 @@ idf_component_register(
         "network_manager.c"
         "nightscout.c"
         "portal.c"
+        "yoyi_ws.c"
     INCLUDE_DIRS "."
     REQUIRES
+        esp-tls
         esp_driver_gpio
         esp_driver_rmt
         esp_event
         esp_http_client
         esp_http_server
+        esp_hw_support
         esp_netif
         esp_timer
         esp_wifi

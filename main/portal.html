@@ -12,77 +12,89 @@
     main { width: min(100%, 520px); margin: 0 auto; }
     .topbar { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
     .brand-mark { display: block; flex: 0 0 auto; width: 194px; height: 46px; margin: 0 0 18px; border-radius: 6px; }
-    h1 { font-size: 25px; margin: 0 0 8px; }
-    .lead { color: #aeb7c5; line-height: 1.6; margin: 0 0 22px; }
+    .title-row { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; }
+    h1 { font-size: 25px; margin: 0; }
+    .lead { color: #aeb7c5; line-height: 1.6; margin: 0 0 22px; font-size: 14px; }
     .card { border: 1px solid #252b36; background: #10141b; border-radius: 16px; padding: 18px; }
     label { display: block; margin: 15px 0 7px; font-size: 14px; color: #dce2ea; }
     label:first-child { margin-top: 0; }
-    input { width: 100%; border: 1px solid #343c49; border-radius: 10px; background: #080b10; color: #fff; padding: 13px 12px; font-size: 16px; outline: none; }
-    input:focus { border-color: #fff; box-shadow: 0 0 0 3px #ffffff18; }
-    .hint { margin: 6px 1px 0; color: #8994a4; font-size: 12px; line-height: 1.45; }
+    input, select { width: 100%; border: 1px solid #343c49; border-radius: 10px; background: #080b10; color: #fff; padding: 13px 12px; font-size: 15px; outline: none; color-scheme: dark; }
+    input:focus, select:focus { border-color: #fff; box-shadow: 0 0 0 3px #ffffff18; }
+    .hint { margin: 6px 1px 0; color: #8994a4; font-size: 12px; line-height: 1.5; }
     code { color: #cbd3df; font: 12px ui-monospace,SFMono-Regular,Menlo,monospace; }
-    .hint-line { display: flex; align-items: center; gap: 7px; margin: 6px 1px 0; color: #8994a4; font-size: 12px; line-height: 1.45; }
-    .hint-line > span { min-width: 0; }
-    .info-panel { margin-top: 9px; border: 1px solid #303948; border-radius: 11px; padding: 11px 12px; color: #aeb8c7; background: #090d13; font-size: 12px; line-height: 1.55; }
-    .info-panel p { margin: 0 0 8px; }
-    .info-panel p:last-child { margin-bottom: 0; }
-    .info-panel a { color: #d9e7ff; text-decoration: underline; text-underline-offset: 3px; }
+    .label-link { color: #d9e7ff; text-decoration: underline; text-underline-offset: 3px; font-weight: 600; }
+    .yoyi-tip { margin-top: 9px; padding: 10px 12px; border-radius: 10px; border: 1px solid #263b52; background: #0d1724; color: #b7d3f2; font-size: 12px; line-height: 1.55; }
+    .yoyi-tip a { color: #e2efff; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
     [hidden] { display: none !important; }
-    .color-guide { margin-top: 16px; border: 1px solid #2b3340; border-radius: 12px; padding: 12px 13px; background: #0b0f15; }
-    .color-guide-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-    .color-guide-title { display: flex; align-items: center; gap: 10px; min-width: 0; }
-    .color-guide-title strong { font-size: 14px; }
-    .mini-colors { display: flex; align-items: center; gap: 5px; }
-    .color-dot, .color-swatch { flex: 0 0 auto; border-radius: 50%; background: var(--swatch); box-shadow: 0 0 9px var(--swatch); }
-    .color-dot { width: 9px; height: 9px; }
-    .color-list { display: grid; gap: 7px; }
-    .color-row { display: grid; grid-template-columns: 14px minmax(42px,auto) minmax(0,1fr); align-items: center; gap: 9px; padding: 8px 9px; border: 1px solid #252d38; border-radius: 9px; background: #080b10; }
-    .color-swatch { width: 14px; height: 14px; }
-    .color-name { color: #e7ebf1; font-size: 12px; font-weight: 700; }
+    .style-tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 10px; }
+    .style-tab { min-height: 34px; padding: 0 8px; border: 1px solid #2b3442; border-radius: 9px; background: #080b10; color: #9aa5b5; font-size: 12px; font-weight: 600; cursor: pointer; }
+    .style-tab.active { border-color: #6ea8ff; background: #142236; color: #eef5ff; }
+    .style-preview { display: flex; align-items: center; gap: 14px; padding: 12px; border: 1px solid #262f3d; border-radius: 12px; background: #0a0e14; cursor: pointer; }
+    .matrix-shell { flex: 0 0 88px; width: 88px; height: 88px; padding: 4px; border: 4px solid #cfd5de; border-radius: 10px; background: #1a1f27; box-shadow: inset 0 0 8px #0009, 0 4px 14px #0008; }
+    .matrix-grid { display: grid; grid-template-columns: repeat(8,1fr); grid-template-rows: repeat(8,1fr); gap: 2px; width: 100%; height: 100%; }
+    .matrix-grid .px { border-radius: 2px; background: #262d38; transition: background-color .06s linear; }
+    .style-preview-info { min-width: 0; flex: 1; display: flex; flex-direction: column; gap: 6px; }
+    .preview-tag { display: inline-flex; align-items: center; gap: 6px; width: fit-content; max-width: 100%; padding: 3px 8px; border-radius: 999px; background: #141c27; border: 1px solid #2b384a; color: #d5e4f7; font-size: 11px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .preview-tag-dot { flex: 0 0 auto; width: 7px; height: 7px; border-radius: 50%; background: #00e676; box-shadow: 0 0 8px currentColor; }
+    .preview-desc { margin: 0; color: #95a0b0; font-size: 12px; line-height: 1.5; }
+    .preview-dots { display: flex; align-items: center; gap: 5px; margin-top: 1px; }
+    .preview-dots span { width: 14px; height: 3px; border-radius: 999px; background: #2b3442; transition: background-color .2s; }
+    .preview-dots span.active { background: #8dc5ff; }
+    .section-box { margin-top: 16px; border: 1px solid #2b3340; border-radius: 12px; padding: 13px; background: #0b0f15; }
+    .guide-title { margin: 0 0 9px; font-size: 14px; font-weight: 700; color: #eef2f8; }
+    .guide-sub { margin: 0 0 10px; color: #8994a4; font-size: 12px; line-height: 1.5; }
+    .color-list { display: grid; gap: 6px; }
+    .color-row { display: grid; grid-template-columns: 12px minmax(0,auto) minmax(0,1fr); align-items: center; gap: 9px; padding: 7px 10px; border: 1px solid #222a36; border-radius: 9px; background: #080b10; }
+    .color-swatch { width: 12px; height: 12px; border-radius: 50%; background: var(--swatch); box-shadow: 0 0 8px var(--swatch); }
+    .color-name { color: #eef2f8; font-size: 12px; font-weight: 700; white-space: nowrap; }
     .color-range { color: #aeb7c5; font: 11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace; text-align: right; }
-    .switch-row { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 8px 18px; margin-top: 18px; border: 1px solid #2b3340; border-radius: 12px; padding: 13px; background: #0b0f15; }
-    .switch-copy strong { display: block; font-size: 14px; margin-bottom: 4px; }
-    .switch-copy span { display: block; color: #8994a4; font-size: 12px; line-height: 1.4; }
-    .switch-title { display: flex; align-items: center; gap: 7px; margin-bottom: 4px; }
-    .switch-title strong { margin: 0; }
-    .switch-info { grid-column: 1 / -1; }
+    .alert-block { margin-top: 13px; padding-top: 12px; border-top: 1px solid #222a36; }
+    .alert-head { display: flex; align-items: center; gap: 7px; margin: 0 0 6px; font-size: 13px; font-weight: 700; color: #f6f8fc; }
+    .alert-grid { display: grid; gap: 8px; margin-top: 9px; }
+    .alert-card { padding: 10px 11px; border-radius: 10px; background: #080b10; border: 1px solid #2d3442; }
+    .alert-card.low { border-color: #6b2ca1; background: linear-gradient(135deg,#170c24,#0b0e14 68%); }
+    .alert-card.high { border-color: #8c4726; background: linear-gradient(135deg,#211216,#0b0e14 68%); }
+    .alert-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 5px; }
+    .alert-card-title { display: flex; align-items: center; gap: 7px; font-size: 12px; font-weight: 700; color: #f2f5fa; }
+    .alert-card-val { font: 11px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace; color: #d0d8e4; text-align: right; }
+    .alert-card p { margin: 0; color: #a7b2c2; font-size: 12px; line-height: 1.5; }
+    .pulse-dot { width: 10px; height: 10px; border-radius: 50%; background: #c048ff; box-shadow: 0 0 10px #b42cff; animation: lowDoublePulse 1.3s ease-in-out infinite; }
+    .aurora-bar { width: 22px; height: 8px; border-radius: 999px; background: linear-gradient(90deg,#ff3b30,#ff9500,#34c759,#00c7ff,#af52de,#ff3b30); background-size: 220% 100%; box-shadow: 0 0 9px #ff7b3a80; animation: auroraSlide 2.2s linear infinite; }
+    @keyframes lowDoublePulse { 0%,100% { opacity: .25; transform: scale(.85); } 16% { opacity: 1; transform: scale(1.18); } 30% { opacity: .25; transform: scale(.88); } 46% { opacity: 1; transform: scale(1.18); } 65% { opacity: .25; transform: scale(.85); } }
+    @keyframes auroraSlide { from { background-position: 0% 50%; } to { background-position: 220% 50%; } }
+    .extra-note { margin: 10px 1px 0; color: #8490a1; font-size: 11.5px; line-height: 1.5; }
+    .switch-head { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 8px 16px; }
+    .switch-copy strong { display: block; font-size: 14px; margin-bottom: 4px; color: #eef2f8; }
+    .switch-copy span { display: block; color: #8994a4; font-size: 12px; line-height: 1.45; }
     label.switch { position: relative; flex: 0 0 auto; width: 50px; height: 29px; margin: 0; }
     .switch input { position: absolute; opacity: 0; pointer-events: none; }
-    .switch-track { position: absolute; inset: 0; border-radius: 999px; background: #353d49; transition: .18s; }
+    .switch-track { position: absolute; inset: 0; border-radius: 999px; background: #353d49; transition: .18s; cursor: pointer; }
     .switch-track::after { content: ""; position: absolute; width: 23px; height: 23px; left: 3px; top: 3px; border-radius: 50%; background: #fff; transition: .18s; }
     .switch input:checked + .switch-track { background: #2d9b62; }
     .switch input:checked + .switch-track::after { transform: translateX(21px); }
+    .sub-group { margin-top: 14px; padding-top: 14px; border-top: 1px solid #222a36; }
+    .sub-title { font-size: 12px; font-weight: 700; letter-spacing: .04em; color: #9db0c8; margin: 0 0 10px; }
+    .time-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
     .actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 20px; }
     button { border: 0; border-radius: 11px; min-height: 46px; padding: 0 14px; font-size: 15px; font-weight: 700; cursor: pointer; }
     button.language-toggle { min-width: 52px; min-height: 32px; margin-top: 8px; padding: 0 11px; border: 1px solid #3b4452; border-radius: 999px; color: #dce4ef; background: #111720; font-size: 13px; }
     #validate { background: #fff; color: #05070a; }
     #save { background: #2d9b62; color: #fff; }
     button:disabled { cursor: not-allowed; opacity: .35; }
-    button.info-button { flex: 0 0 auto; width: 21px; height: 21px; min-height: 21px; padding: 0; border: 1px solid #596575; border-radius: 50%; color: #dce4ef; background: #161c25; font-size: 12px; line-height: 19px; }
-    button.info-button[aria-expanded=true] { color: #07090d; background: #f2f5f8; border-color: #f2f5f8; }
-    .critical-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; margin-top: 10px; }
-    button.demo-critical { min-height: 64px; padding: 9px 6px; color: #fff; background: #0a0d12; border: 1px solid #3b4452; }
-    button.demo-critical strong { display: block; font-size: 14px; line-height: 1.2; }
-    button.demo-critical small { display: block; margin-top: 5px; color: #aeb7c5; font-size: 10px; font-weight: 500; }
-    button.demo-critical.high { border-color: #8d3434; background: #2a1012; }
-    button.demo-critical.low { border-color: #69378b; background: #1e1029; }
-    .arrow-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 7px; margin-top: 9px; }
-    button.demo-arrow { min-width: 0; min-height: 48px; padding: 0; color: var(--trend-color,#00ff00); background: #090c11; border: 1px solid var(--trend-color,#00ff00); border-radius: 9px; font-size: 25px; line-height: 1; text-shadow: 0 0 12px currentColor; }
-    button.demo-choice.active { border-color: #fff; box-shadow: 0 0 0 2px #ffffff24 inset,0 0 13px #ffffff22; }
-    #demoError { display: none; margin: 9px 1px 0; color: #ffb8b8; font-size: 12px; line-height: 1.4; }
-    #demoError.visible { display: block; }
     #result { display: none; margin-top: 14px; border-radius: 11px; padding: 13px; line-height: 1.55; font-size: 14px; white-space: pre-line; }
     #result.ok { display: block; color: #c9f7dc; background: #123423; border: 1px solid #246747; }
     #result.warn { display: block; color: #ffe7ad; background: #352a11; border: 1px solid #6e5723; }
     #result.error { display: block; color: #ffd0d0; background: #391818; border: 1px solid #762d2d; }
     .footer { color: #737d8c; font-size: 12px; line-height: 1.55; margin-top: 15px; }
     .footer p { margin: 0 0 8px; }
-    .project-link { display: inline-block; color: #697382; border-bottom: 1px dashed #444d5a; }
+    .project-link { display: inline-block; color: #697382; border-bottom: 1px dashed #444d5a; text-decoration: none; }
     .disclaimer { margin-top: 14px; padding: 11px 12px; color: #7f8998; background: #0c1016; border: 1px solid #252c36; border-radius: 9px; }
     .disclaimer strong { display: block; margin-bottom: 3px; color: #aeb7c5; font-size: 11px; letter-spacing: .06em; }
     .disclaimer p { margin: 0; }
-    @media (max-width: 360px) {
-      .color-row { grid-template-columns: 14px minmax(0,1fr); }
+    @media (max-width: 380px) {
+      .style-preview { gap: 11px; padding: 10px; }
+      .matrix-shell { flex: 0 0 78px; width: 78px; height: 78px; }
+      .color-row { grid-template-columns: 12px minmax(0,1fr); }
       .color-range { grid-column: 2; text-align: left; }
     }
   </style>
@@ -100,8 +112,11 @@
       </svg>
       <button id="languageToggle" class="language-toggle" type="button" aria-label="Switch to English">EN</button>
     </div>
-    <h1>Suger RGB</h1>
-    <p class="lead" data-i18n="lead">填写下面的信息。设备会先连接 Wi-Fi，并从 Nightscout 读到真实血糖后，才允许保存。</p>
+    <div class="title-row">
+      <h1>Suger RGB</h1>
+    </div>
+    <p class="lead" data-i18n="lead">填写 Wi-Fi 与 YOYI / Nightscout 地址。验证读到真实血糖后即可保存生效。</p>
+
     <section class="card">
       <form id="form" novalidate>
         <label for="ssid" data-i18n="ssidLabel">Wi-Fi 名称</label>
@@ -111,94 +126,150 @@
         <input id="password" type="password" maxlength="64" autocomplete="new-password">
         <p id="passwordHint" class="hint">开放网络可留空。</p>
 
-        <label for="nightscout" data-i18n="nightscoutLabel">Nightscout 地址</label>
-        <input id="nightscout" maxlength="192" inputmode="url" placeholder="https://xxx.xxx.xx" required>
-        <div class="hint-line">
-          <span><span data-i18n="nightscoutHintPrefix">输入</span> <code>https://xxx.xxx.xx</code> <span data-i18n="or">或</span> <code>xxx.xxx.xx</code><span data-i18n="nightscoutHintSuffix">即可。</span></span>
-          <button class="info-button" type="button" aria-label="Nightscout 地址说明" data-i18n-aria-label="nightscoutInfoLabel" aria-controls="nightscoutInfo" aria-expanded="false">!</button>
-        </div>
-        <div id="nightscoutInfo" class="info-panel" hidden>
-          <p data-i18n="nightscoutAuto">设备会自动补全 HTTPS 和 Nightscout API 后缀，仅支持可匿名读取的站点。</p>
-          <p><span data-i18n="nightscoutDeployPrefix">不知道 Nightscout 是什么，或者不会部署？可以使用</span> <a href="https://github.com/sid-luo/nightscout-for-cloudflare#rgb" target="_blank" rel="noopener noreferrer">Nightscout for Cloudflare</a> <span data-i18n="nightscoutDeploySuffix">免费一键部署。</span></p>
-        </div>
+        <label for="nightscout"><a class="label-link" href="https://hiyoyi.com" target="_blank" rel="noopener noreferrer">YOYI</a> / <span data-i18n="nightscoutLabelSuffix">Nightscout 地址</span></label>
+        <input id="nightscout" maxlength="256" inputmode="url" placeholder="https://cgm.example.com" required>
+        <p class="hint"><span data-i18n="nightscoutHintPrefix">输入</span> <code>https://cgm.example.com</code> <span data-i18n="or">或</span> <code>cgm.example.com</code></p>
+        <p class="hint" data-i18n="tokenHint">隐私模式或启用 YOYI 远程控灯时，请直接粘贴带 ?token= 的专用链接。</p>
+        <div class="yoyi-tip"><a href="https://hiyoyi.com" target="_blank" rel="noopener noreferrer">YOYI</a> <span data-i18n="yoyiControlTip">是作者的另一开源项目，兼容 Nightscout 全部 API，可替代 Nightscout 使用；依托 Cloudflare 免费计划，可以一键快速零成本部署，并支持在 YOYI 中直接远程配置本设备。</span></div>
 
-        <label for="ledCount" data-i18n="ledCountLabel">LED 灯珠数量（1–128）</label>
-        <input id="ledCount" type="number" min="1" max="128" step="1" inputmode="numeric" required>
+        <label for="unitMode" data-i18n="unitLabel">血糖显示单位</label>
+        <select id="unitMode">
+          <option value="0" data-i18n="unitAuto" selected>自动跟随 YOYI / Nightscout</option>
+          <option value="1" data-i18n="unitMmol">mmol/L</option>
+          <option value="2" data-i18n="unitMgdl">mg/dL</option>
+        </select>
 
-        <div class="color-guide">
-          <div class="color-guide-head">
-            <div class="color-guide-title">
-              <strong data-i18n="colorGuideTitle">血糖颜色</strong>
-              <span class="mini-colors" aria-hidden="true">
-                <span class="color-dot" style="--swatch:#9600DC"></span>
-                <span class="color-dot" style="--swatch:#0023FF"></span>
-                <span class="color-dot" style="--swatch:#00FF00"></span>
-                <span class="color-dot" style="--swatch:#FF4B00"></span>
-                <span class="color-dot" style="--swatch:#FF0000"></span>
-              </span>
-            </div>
-            <button class="info-button" type="button" aria-label="血糖颜色说明" data-i18n-aria-label="colorGuideInfoLabel" aria-controls="colorInfo" aria-expanded="false">!</button>
+        <div class="section-box">
+          <p class="guide-title" data-i18n="stylesOverviewTitle">显示样式说明</p>
+          <p class="guide-sub" data-i18n="stylesOverviewSub">常亮时短按功能键 (BOOT) 即可在这 3 种样式间随时切换并自动记住：</p>
+          <div class="style-tabs" role="tablist">
+            <button type="button" class="style-tab active" data-style="2" data-i18n="styleDigits">智能像素数字</button>
+            <button type="button" class="style-tab" data-style="1" data-i18n="styleArrow">极简趋势大箭头</button>
+            <button type="button" class="style-tab" data-style="0" data-i18n="styleAmbient">全亮氛围灯</button>
           </div>
-          <div id="colorInfo" class="info-panel" hidden>
-            <div class="color-list">
-              <div class="color-row">
-                <span class="color-swatch" style="--swatch:#9600DC" aria-hidden="true"></span>
-                <span class="color-name" data-i18n="colorPurple">紫色</span>
-                <span class="color-range">&lt;3.5 mmol/L · &lt;63 mg/dL</span>
-              </div>
-              <div class="color-row">
-                <span class="color-swatch" style="--swatch:#0023FF" aria-hidden="true"></span>
-                <span class="color-name" data-i18n="colorBlue">蓝色</span>
-                <span class="color-range">3.5–&lt;4.4 mmol/L · 63–79 mg/dL</span>
-              </div>
-              <div class="color-row">
-                <span class="color-swatch" style="--swatch:#00FF00" aria-hidden="true"></span>
-                <span class="color-name" data-i18n="colorGreen">绿色</span>
-                <span class="color-range">4.4–&lt;8.5 mmol/L · 80–152 mg/dL</span>
-              </div>
-              <div class="color-row">
-                <span class="color-swatch" style="--swatch:#FF4B00" aria-hidden="true"></span>
-                <span class="color-name" data-i18n="colorOrange">橙色</span>
-                <span class="color-range">8.5–&lt;10 mmol/L · 153–179 mg/dL</span>
-              </div>
-              <div class="color-row">
-                <span class="color-swatch" style="--swatch:#FF0000" aria-hidden="true"></span>
-                <span class="color-name" data-i18n="colorRed">红色</span>
-                <span class="color-range">≥10 mmol/L · ≥180 mg/dL</span>
-              </div>
+          <div id="stylePreview" class="style-preview" role="region" aria-label="Display style preview">
+            <div class="matrix-shell" aria-hidden="true">
+              <div id="styleMatrix" class="matrix-grid"></div>
+            </div>
+            <div class="style-preview-info">
+              <span class="preview-tag"><span id="previewTagDot" class="preview-tag-dot"></span><span id="previewTagText">5.6 · 静态错落</span></span>
+              <p id="previewDesc" class="preview-desc"></p>
+              <div id="previewDots" class="preview-dots" aria-hidden="true"></div>
             </div>
           </div>
         </div>
 
-        <div class="switch-row">
-          <div class="switch-copy">
-            <div class="switch-title">
-              <strong data-i18n="trendTitle">动态趋势提示</strong>
-              <button class="info-button" type="button" aria-label="动态趋势提示说明" data-i18n-aria-label="trendInfoLabel" aria-controls="trendInfo" aria-expanded="false">!</button>
+        <div class="section-box">
+          <p class="guide-title" data-i18n="guideTitle">血糖颜色对照</p>
+          <p class="guide-sub" data-i18n="guideSub">无论使用哪种显示样式（含夜间模式），灯光颜色统一对应以下 5 段血糖区间：</p>
+          <div class="color-list">
+            <div class="color-row">
+              <span class="color-swatch" style="--swatch:#a824ff" aria-hidden="true"></span>
+              <span class="color-name" data-i18n="colorPurple">紫色 · 严重偏低</span>
+              <span class="color-range">&lt; 3.5 mmol/L · &lt; 63 mg/dL</span>
             </div>
-            <span data-i18n="trendDescription">按 Nightscout 趋势箭头切换灯效；默认开启。</span>
+            <div class="color-row">
+              <span class="color-swatch" style="--swatch:#1a6bff" aria-hidden="true"></span>
+              <span class="color-name" data-i18n="colorBlue">蓝色 · 偏低</span>
+              <span class="color-range">3.5–&lt;4.4 mmol/L · 63–79 mg/dL</span>
+            </div>
+            <div class="color-row">
+              <span class="color-swatch" style="--swatch:#00e65c" aria-hidden="true"></span>
+              <span class="color-name" data-i18n="colorGreen">绿色 · 正常平稳</span>
+              <span class="color-range">4.4–&lt;8.5 mmol/L · 80–152 mg/dL</span>
+            </div>
+            <div class="color-row">
+              <span class="color-swatch" style="--swatch:#ff6a00" aria-hidden="true"></span>
+              <span class="color-name" data-i18n="colorOrange">橙色 · 偏高</span>
+              <span class="color-range">8.5–&lt;10.0 mmol/L · 153–179 mg/dL</span>
+            </div>
+            <div class="color-row">
+              <span class="color-swatch" style="--swatch:#ff2424" aria-hidden="true"></span>
+              <span class="color-name" data-i18n="colorRed">红色 · 高血糖</span>
+              <span class="color-range">≥ 10.0 mmol/L · ≥ 180 mg/dL</span>
+            </div>
           </div>
-          <label class="switch" aria-label="动态趋势提示" data-i18n-aria-label="trendTitle">
-            <input id="dynamicTrend" type="checkbox" checked>
-            <span class="switch-track"></span>
-          </label>
-          <div id="trendInfo" class="info-panel switch-info" hidden>
-            <p data-i18n="criticalNotice">&lt;3.3 mmol/L（&lt;60 mg/dL）和 ≥15 mmol/L（≥270 mg/dL）的紧急提示无法关闭。</p>
-            <div class="critical-grid">
-              <button class="demo-choice demo-critical low" type="button" data-effect="3" data-glucose="55" data-speed="100" data-reverse="false" aria-label="三点三以下趋势演示" data-i18n-aria-label="criticalLowLabel">
-                <strong>&lt;3.3 mmol/L</strong><small><span data-i18n="or">或</span> &lt;60 mg/dL</small>
-              </button>
-              <button class="demo-choice demo-critical high" type="button" data-effect="11" data-glucose="290" data-speed="100" data-reverse="false" aria-label="十五以上趋势演示" data-i18n-aria-label="criticalHighLabel">
-                <strong>≥15 mmol/L</strong><small><span data-i18n="or">或</span> ≥270 mg/dL</small>
-              </button>
+
+          <div class="alert-block">
+            <p class="alert-head"><span data-i18n="urgentTitle">紧急报警灯效</span></p>
+            <p class="guide-sub" data-i18n="urgentIntro">以下两种血糖状态较为紧急，灯效会刻意做得更夸张醒目；勿扰模式下与其他提醒一样，查看后短按功能键 (BOOT) 即可暂息：</p>
+            <div class="alert-grid">
+              <div class="alert-card low">
+                <div class="alert-card-top">
+                  <span class="alert-card-title"><span class="pulse-dot" aria-hidden="true"></span><span data-i18n="urgentLowTitle">低血糖紧急报警</span></span>
+                  <span class="alert-card-val">&lt; 3.3 mmol/L · &lt; 60 mg/dL</span>
+                </div>
+                <p data-i18n="urgentLowDesc">触发强烈的紫色双脉冲心跳闪烁，打破常规柔和亮度，第一时间提醒立即补糖并复测血糖。</p>
+              </div>
+              <div class="alert-card high">
+                <div class="alert-card-top">
+                  <span class="alert-card-title"><span class="aurora-bar" aria-hidden="true"></span><span data-i18n="urgentHighTitle">高血糖紧急报警</span></span>
+                  <span class="alert-card-val">≥ 15.0 mmol/L · ≥ 270 mg/dL</span>
+                </div>
+                <p data-i18n="urgentHighDesc">跳出常规红橙绿单色，整屏、大箭头或数字本体全部切换为醒目的 45° 彩虹极光流光，提醒尽快处理高血糖。</p>
+              </div>
             </div>
-            <div class="arrow-grid">
-              <button class="demo-choice demo-arrow" type="button" data-effect="2" data-speed="80" data-reverse="false" aria-label="单升" data-i18n-aria-label="singleUpLabel">↑</button>
-              <button class="demo-choice demo-arrow" type="button" data-effect="2" data-speed="100" data-reverse="false" aria-label="双升" data-i18n-aria-label="doubleUpLabel">⇈</button>
-              <button class="demo-choice demo-arrow" type="button" data-effect="8" data-speed="50" data-reverse="true" aria-label="单降" data-i18n-aria-label="singleDownLabel">↓</button>
-              <button class="demo-choice demo-arrow" type="button" data-effect="5" data-speed="80" data-reverse="true" aria-label="双降" data-i18n-aria-label="doubleDownLabel">⇊</button>
+            <p class="extra-note" data-i18n="extraNote">其他状态：超过 10 分钟未收到新数据时，整屏白光慢呼吸提示检查 CGM 或网络；配网模式下为白点追逐。</p>
+          </div>
+        </div>
+
+        <div class="section-box">
+          <div class="switch-head">
+            <div class="switch-copy">
+              <strong data-i18n="sceneTitle">勿扰模式</strong>
+              <span data-i18n="sceneDesc">开启后正常血糖黑屏待机，仅在高血糖或低血糖时自动亮灯（白天直接显示数字，夜间可切为醒目整屏纯色）。</span>
             </div>
-            <p id="demoError" role="status"></p>
+            <label class="switch" aria-label="勿扰模式" data-i18n-aria-label="sceneTitle">
+              <input id="sceneEnabled" type="checkbox">
+              <span class="switch-track"></span>
+            </label>
+          </div>
+
+          <div id="sceneBody" hidden>
+            <div class="sub-group">
+              <label for="daySnoozeMin" data-i18n="daySnoozeLabel">按键暂息时长</label>
+              <select id="daySnoozeMin">
+                <option value="10" data-i18n="min10">10 分钟</option>
+                <option value="15" data-i18n="min15" selected>15 分钟（推荐）</option>
+                <option value="30" data-i18n="min30">30 分钟</option>
+              </select>
+              <p class="hint" data-i18n="daySnoozeHint">高血糖（≥ 10.0 mmol/L / ≥ 180 mg/dL）或低血糖（&lt; 3.9 mmol/L / &lt; 70 mg/dL）自动亮灯时，轻按功能键 (BOOT) 临时熄屏；黑屏待机时轻按可点亮查看 1 分钟（期间再按提前关闭）。</p>
+            </div>
+
+            <div class="sub-group">
+              <div class="switch-head">
+                <div class="switch-copy">
+                  <strong data-i18n="nightTitle">夜间勿扰（切换为醒目整屏纯色）</strong>
+                  <span data-i18n="nightDesc">夜间正常血糖保持全黑；高/低血糖时改为醒目整屏纯色，起夜远处睁眼即可一眼分辨颜色。</span>
+                </div>
+                <label class="switch" aria-label="夜间勿扰" data-i18n-aria-label="nightTitle">
+                  <input id="nightEnabled" type="checkbox" checked>
+                  <span class="switch-track"></span>
+                </label>
+              </div>
+
+              <div id="nightBody">
+                <div class="time-grid">
+                  <div>
+                    <label for="nightStart" data-i18n="nightStartLabel">夜间开始</label>
+                    <input id="nightStart" type="time" value="22:30">
+                  </div>
+                  <div>
+                    <label for="nightEnd" data-i18n="nightEndLabel">夜间结束</label>
+                    <input id="nightEnd" type="time" value="07:30">
+                  </div>
+                </div>
+
+                <label for="nightSnoozeMin" data-i18n="nightSnoozeLabel">夜间按键暂息时长</label>
+                <select id="nightSnoozeMin">
+                  <option value="15" data-i18n="min15Plain">15 分钟</option>
+                  <option value="30" data-i18n="min30Default" selected>30 分钟（默认）</option>
+                  <option value="45" data-i18n="min45">45 分钟</option>
+                  <option value="60" data-i18n="min60">60 分钟</option>
+                </select>
+                <p class="hint" data-i18n="nightSnoozeHint">夜里处理后轻按功能键 (BOOT) 暂息指定时长；暂息期内再轻按一下即可立即解除。</p>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -211,7 +282,7 @@
     </section>
 
     <footer class="footer">
-      <p data-i18n="bootHint">正常运行时长按 BOOT，直到灯效变成白光追逐，即可重新进入本页面。</p>
+      <p data-i18n="bootHint">常亮模式下短按功能键 (BOOT) 直接切换样式；勿扰模式下短按临时熄屏或亮灯查看 1 分钟；长按 5 秒重新进入本页面。</p>
       <a id="projectLink" class="project-link" href="https://github.com/sid-luo/suger-rgb" target="_blank" rel="noopener noreferrer" data-i18n="projectLink">Suger RGB 开源项目 · GitHub</a>
       <div class="disclaimer" role="note" aria-labelledby="disclaimerTitle">
         <strong id="disclaimerTitle" data-i18n="disclaimerTitle">重要提示</strong>
@@ -225,53 +296,82 @@
         pageTitle: 'Suger RGB',
         languageButton: 'EN',
         languageButtonLabel: '切换为英文',
-        lead: '填写下面的信息。设备会先连接 Wi-Fi，并从 Nightscout 读到真实血糖后，才允许保存。',
+        lead: '填写 Wi-Fi 与 YOYI / Nightscout 地址。验证读到真实血糖后即可保存生效。',
         ssidLabel: 'Wi-Fi 名称',
         passwordLabel: 'Wi-Fi 密码',
         passwordOpen: '开放网络可留空。',
         passwordSaved: '留空表示继续使用已经保存的密码。',
-        nightscoutLabel: 'Nightscout 地址',
+        nightscoutLabelSuffix: 'Nightscout 地址',
         nightscoutHintPrefix: '输入',
-        nightscoutHintSuffix: '即可。',
-        nightscoutInfoLabel: 'Nightscout 地址说明',
-        nightscoutAuto: '设备会自动补全 HTTPS 和 Nightscout API 后缀，仅支持可匿名读取的站点。',
-        nightscoutDeployPrefix: '不知道 Nightscout 是什么，或者不会部署？可以使用',
-        nightscoutDeploySuffix: '免费一键部署。',
-        ledCountLabel: 'LED 灯珠数量（1–128）',
-        colorGuideTitle: '血糖颜色',
-        colorGuideInfoLabel: '血糖颜色说明',
-        colorPurple: '紫色',
-        colorBlue: '蓝色',
-        colorGreen: '绿色',
-        colorOrange: '橙色',
-        colorRed: '红色',
-        trendTitle: '动态趋势提示',
-        trendInfoLabel: '动态趋势提示说明',
-        trendDescription: '按 Nightscout 趋势箭头切换灯效；默认开启。',
-        criticalNotice: '<3.3 mmol/L（<60 mg/dL）和 ≥15 mmol/L（≥270 mg/dL）的紧急提示无法关闭。',
-        criticalLowLabel: '三点三以下趋势演示',
-        criticalHighLabel: '十五以上趋势演示',
-        singleUpLabel: '单升',
-        doubleUpLabel: '双升',
-        singleDownLabel: '单降',
-        doubleDownLabel: '双降',
+        tokenHint: '隐私模式或启用 YOYI 远程控灯时，请直接粘贴带 ?token= 的专用链接。',
+        yoyiControlTip: '是作者的另一开源项目，兼容 Nightscout 全部 API，可替代 Nightscout 使用；依托 Cloudflare 免费计划，可以一键快速零成本部署，并支持在 YOYI 中直接远程配置本设备。',
+        stylesOverviewTitle: '显示样式说明',
+        stylesOverviewSub: '常亮时短按功能键 (BOOT) 即可在这 3 种样式间随时切换并自动记住：',
+        styleAmbient: '全亮氛围灯',
+        styleArrow: '极简趋势大箭头',
+        styleDigits: '智能像素数字',
+        styleDesc0: '整面 8×8 柔和发光：平稳时常亮，上升时亮浪自下而上涌动，下降时暗带自上而下追逐下落。',
+        styleDesc1: '居中 6×6 完整大箭头直指趋势：平稳时静亮，上升或下降时海浪波纹沿箭头方向流动。',
+        styleDesc2: '直接显示精确血糖数值：两位以内静态清晰展示，超宽时自动无拖影整格慢滚。',
+        pAmbFlat: '平稳 · 整面常亮',
+        pAmbUp: '上升 · 亮浪向上涌',
+        pAmbDown: '下降 · 暗带向下追逐',
+        pArrFlat: '平稳 → · 静亮',
+        pArrUp: '上升 ↑ · 向上波浪',
+        pArrDown: '下降 ↓ · 向下波浪',
+        pDigStaticMmol: '5.6 · 静态错落',
+        pDigScrollMmol: '12.4 · 无拖影慢滚',
+        pDigStaticMgdl: '98 · 静态两位',
+        pDigScrollMgdl: '186 · 无拖影慢滚',
+        unitLabel: '血糖显示单位',
+        unitAuto: '自动跟随 YOYI / Nightscout',
+        unitMmol: 'mmol/L',
+        unitMgdl: 'mg/dL',
+        guideTitle: '血糖颜色对照',
+        guideSub: '无论使用哪种显示样式（含夜间勿扰），灯光颜色统一对应以下 5 段血糖区间：',
+        colorPurple: '紫色 · 严重偏低',
+        colorBlue: '蓝色 · 偏低',
+        colorGreen: '绿色 · 正常平稳',
+        colorOrange: '橙色 · 偏高',
+        colorRed: '红色 · 高血糖',
+        urgentTitle: '紧急报警灯效',
+        urgentIntro: '以下两种血糖状态较为紧急，灯效会刻意做得更夸张醒目；勿扰模式下与其他提醒一样，查看后短按功能键 (BOOT) 即可暂息：',
+        urgentLowTitle: '低血糖紧急报警',
+        urgentLowDesc: '触发强烈的紫色双脉冲心跳闪烁，打破常规柔和亮度，第一时间提醒立即补糖并复测血糖。',
+        urgentHighTitle: '高血糖紧急报警',
+        urgentHighDesc: '跳出常规红橙绿单色，整屏、大箭头或数字本体全部切换为醒目的 45° 彩虹极光流光，提醒尽快处理高血糖。',
+        extraNote: '其他状态：超过 10 分钟未收到新数据时，整屏白光慢呼吸提示检查 CGM 或网络；配网模式下为白点追逐。',
+        sceneTitle: '勿扰模式',
+        sceneDesc: '开启后正常血糖黑屏待机，仅在高血糖或低血糖时自动亮灯（白天直接显示数字，夜间可切为醒目整屏纯色）。',
+        daySnoozeLabel: '按键暂息时长',
+        min10: '10 分钟',
+        min15: '15 分钟（推荐）',
+        min15Plain: '15 分钟',
+        min30: '30 分钟',
+        min30Default: '30 分钟（默认）',
+        min45: '45 分钟',
+        min60: '60 分钟',
+        daySnoozeHint: '高血糖（≥ 10.0 mmol/L / ≥ 180 mg/dL）或低血糖（< 3.9 mmol/L / < 70 mg/dL）自动亮灯时，轻按功能键 (BOOT) 临时熄屏；黑屏待机时轻按可点亮查看 1 分钟（期间再按提前关闭）。',
+        nightTitle: '夜间勿扰（切换为醒目整屏纯色）',
+        nightDesc: '夜间正常血糖保持全黑；高/低血糖时改为醒目整屏纯色，起夜远处睁眼即可一眼分辨颜色。',
+        nightStartLabel: '夜间开始',
+        nightEndLabel: '夜间结束',
+        nightSnoozeLabel: '夜间按键暂息时长',
+        nightSnoozeHint: '夜里处理后轻按功能键 (BOOT) 暂息指定时长；暂息期内再轻按一下即可立即解除。',
         or: '或',
         validate: '验证连接',
         validating: '正在验证…',
         save: '保存并重启',
-        bootHint: '正常运行时长按 BOOT，直到灯效变成白光追逐，即可重新进入本页面。',
+        bootHint: '常亮模式下短按功能键 (BOOT) 直接切换样式；勿扰模式下短按临时熄屏或亮灯查看 1 分钟；长按 5 秒重新进入本页面。',
         projectLink: 'Suger RGB 开源项目 · GitHub',
         disclaimerTitle: '重要提示',
         disclaimerText: 'Suger RGB 是一个开源社区 DIY 项目，不由任何公司提供正式支持，也未获批准或受监管用于糖尿病治疗。用户须自行负责设备的搭建与运行，并自行承担使用风险。',
-        connecting: '正在连接 Wi-Fi 并读取 Nightscout，通常需要几秒钟。',
+        connecting: '正在连接 Wi-Fi 并读取 YOYI / Nightscout，通常需要几秒钟。',
         configLoadFailed: '读取当前配置失败：{error}',
-        restoreAutoFailed: '恢复自动显示失败：{error}',
-        effectStatusFailed: '读取当前灯光状态失败：{error}',
-        effectPreviewFailed: '灯光预览失败：{error}',
         justNow: '刚刚',
         minutesAgo: '{minutes} 分钟前',
         latestRecord: '已读取最新记录',
-        validationSuccess: 'Nightscout 连接成功\n{mmol} mmol/L（{sgv} mg/dL）\n最新数据：{age}\n趋势：{direction}',
+        validationSuccess: 'YOYI / Nightscout 连接成功\n{mmol} mmol/L（{sgv} mg/dL）\n最新数据：{age}\n趋势：{direction}',
         staleWarning: '数据已超过 10 分钟，保存后灯会显示白光呼吸。',
         saveSuccess: '配置已保存，设备正在重启，随后会自动连接家庭 Wi-Fi。',
         directionDoubleUp: '快速上升 ⇈',
@@ -286,11 +386,6 @@
         error_incomplete_config: '请完整填写配网信息',
         error_ssid_invalid: 'Wi-Fi 名称不能为空或超过 32 字节',
         error_wifi_password_too_long: 'Wi-Fi 密码太长',
-        error_led_count_invalid: '灯珠数量必须在 1 到 128 之间',
-        error_effect_params_incomplete: '灯效参数不完整',
-        error_effect_unknown: '未知的灯效',
-        error_preview_glucose_invalid: '模拟血糖必须在 20 到 600 mg/dL 之间',
-        error_effect_speed_invalid: '速度必须在 1 到 100 之间',
         error_validation_expired: '配置已经变化，请重新验证',
         error_save_failed: '保存配置失败',
         error_wifi_invalid: 'Wi-Fi 参数无效',
@@ -299,81 +394,110 @@
         error_wifi_not_found: '找不到这个 Wi-Fi',
         error_wifi_timeout: '连接 Wi-Fi 超时',
         error_nightscout_request_create_failed: '无法创建 HTTPS 请求',
-        error_nightscout_connect_failed: 'Nightscout 连接失败，请检查域名和 HTTPS 证书',
-        error_nightscout_network_failed: 'Nightscout 请求超时或网络异常',
-        error_nightscout_anonymous_denied: '这个 Nightscout 不允许匿名读取（HTTP 401/403）',
-        error_nightscout_api_not_found: '地址可以访问，但没有找到 Nightscout API',
-        error_nightscout_http: 'Nightscout 返回 HTTP {status}',
-        error_nightscout_address_too_long: 'Nightscout 地址太长',
-        error_nightscout_status_time_missing: 'Nightscout 状态接口没有返回 serverTimeEpoch',
-        error_nightscout_server_time_invalid: 'Nightscout 返回的服务器时间无效',
-        error_nightscout_address_required: '请输入 Nightscout 地址',
+        error_nightscout_connect_failed: '连接失败，请检查域名和 HTTPS 证书',
+        error_nightscout_network_failed: '请求超时或网络异常',
+        error_nightscout_anonymous_denied: '该地址不允许匿名读取，请粘贴带 ?token= 的专用链接（HTTP 401/403）',
+        error_nightscout_api_not_found: '地址可以访问，但没有找到兼容 API',
+        error_nightscout_http: '服务端返回 HTTP {status}',
+        error_nightscout_address_too_long: '地址太长',
+        error_nightscout_status_time_missing: '状态接口没有返回 serverTimeEpoch',
+        error_nightscout_server_time_invalid: '返回的服务器时间无效',
+        error_nightscout_address_required: '请输入 YOYI / Nightscout 地址',
         error_nightscout_https_only: '当前版本只支持 HTTPS 地址',
-        error_nightscout_address_parts_invalid: '地址中不能包含参数、锚点或账号信息',
-        error_nightscout_address_invalid: 'Nightscout 地址格式不正确',
-        error_nightscout_host_required: 'Nightscout 域名不能为空',
-        error_nightscout_request_failed: 'Nightscout 请求失败',
-        error_nightscout_response_too_large: 'Nightscout 返回的数据过大',
-        error_nightscout_data_invalid: '返回内容不是有效的 Nightscout 数据',
-        error_nightscout_no_data: 'Nightscout 暂时没有血糖数据',
+        error_nightscout_address_parts_invalid: '地址仅支持附带 ?token= 参数，不能包含其他参数或锚点',
+        error_nightscout_address_invalid: '地址格式不正确',
+        error_nightscout_host_required: '域名不能为空',
+        error_nightscout_request_failed: '请求失败',
+        error_nightscout_response_too_large: '返回的数据过大',
+        error_nightscout_data_invalid: '返回内容不是有效的血糖数据',
+        error_nightscout_no_data: '暂时没有血糖数据',
         error_nightscout_fields_missing: '血糖数据缺少有效的 sgv 或 date 字段',
-        error_nightscout_data_time_invalid: 'Nightscout 数据时间无效',
-        error_nightscout_record_in_future: '血糖记录时间晚于 Nightscout 服务器时间',
+        error_nightscout_data_time_invalid: '血糖数据时间无效',
+        error_nightscout_record_in_future: '血糖记录时间晚于服务器时间',
         error_request_failed: '请求失败'
       },
       en: {
         pageTitle: 'Suger RGB',
         languageButton: '中文',
         languageButtonLabel: 'Switch to Chinese',
-        lead: 'Enter the details below. Saving is enabled only after the device connects to Wi-Fi and reads a real glucose value from Nightscout.',
+        lead: 'Enter your Wi-Fi and YOYI / Nightscout URL. Saving unlocks after a live glucose reading succeeds.',
         ssidLabel: 'Wi-Fi name',
         passwordLabel: 'Wi-Fi password',
         passwordOpen: 'Leave blank for an open network.',
         passwordSaved: 'Leave blank to keep the saved password.',
-        nightscoutLabel: 'Nightscout address',
+        nightscoutLabelSuffix: 'Nightscout URL',
         nightscoutHintPrefix: 'Enter',
-        nightscoutHintSuffix: '.',
-        nightscoutInfoLabel: 'About the Nightscout address',
-        nightscoutAuto: 'HTTPS and the Nightscout API path are added automatically. Anonymous-access sites only.',
-        nightscoutDeployPrefix: 'New to Nightscout or need help deploying it? Use',
-        nightscoutDeploySuffix: 'for free one-click deployment.',
-        ledCountLabel: 'Number of LEDs (1–128)',
-        colorGuideTitle: 'Glucose colors',
-        colorGuideInfoLabel: 'About glucose colors',
-        colorPurple: 'Purple',
-        colorBlue: 'Blue',
-        colorGreen: 'Green',
-        colorOrange: 'Orange',
-        colorRed: 'Red',
-        trendTitle: 'Dynamic trend alerts',
-        trendInfoLabel: 'About dynamic trend alerts',
-        trendDescription: 'Uses Nightscout trend arrows to select effects; on by default.',
-        criticalNotice: 'Emergency alerts at <3.3 mmol/L (<60 mg/dL) and ≥15 mmol/L (≥270 mg/dL) cannot be disabled.',
-        criticalLowLabel: 'Preview below 3.3 mmol/L',
-        criticalHighLabel: 'Preview 15 mmol/L or above',
-        singleUpLabel: 'Single up',
-        doubleUpLabel: 'Double up',
-        singleDownLabel: 'Single down',
-        doubleDownLabel: 'Double down',
+        tokenHint: 'For privacy mode or YOYI remote control, paste the dedicated ?token= link from YOYI.',
+        yoyiControlTip: 'is another open-source project by the same author—compatible with all Nightscout APIs as a drop-in replacement, deployable in one click at zero cost on Cloudflare’s free tier, and lets you configure this lamp remotely.',
+        stylesOverviewTitle: 'Display Styles',
+        stylesOverviewSub: 'In always-on mode, short-press the function button (BOOT) to switch anytime (automatically saved):',
+        styleAmbient: 'Full Ambient Lamp',
+        styleArrow: 'Minimal Trend Arrow',
+        styleDigits: 'Smart Pixel Digits',
+        styleDesc0: 'Full 8×8 soft glow: steady is solid, rising sweeps a bright wave upward, falling chases a dark band downward.',
+        styleDesc1: 'Centered 6×6 arrow pointing the trend: steady stays calm, rising or falling flows a directional wave.',
+        styleDesc2: 'Shows the exact glucose value: crisp static layout for short numbers, blur-free scroll for wider values.',
+        pAmbFlat: 'Steady · Solid glow',
+        pAmbUp: 'Rising · Upward wave',
+        pAmbDown: 'Falling · Downward drop',
+        pArrFlat: 'Steady → · Calm',
+        pArrUp: 'Rising ↑ · Upward wave',
+        pArrDown: 'Falling ↓ · Downward wave',
+        pDigStaticMmol: '5.6 · Static layout',
+        pDigScrollMmol: '12.4 · Smooth scroll',
+        pDigStaticMgdl: '98 · Static 2-digit',
+        pDigScrollMgdl: '186 · Smooth scroll',
+        unitLabel: 'Glucose display unit',
+        unitAuto: 'Auto from YOYI / Nightscout',
+        unitMmol: 'mmol/L',
+        unitMgdl: 'mg/dL',
+        guideTitle: 'Glucose Color Guide',
+        guideSub: 'Every display style (including Night DND) maps glucose to the same 5 color zones:',
+        colorPurple: 'Purple · Urgent Low',
+        colorBlue: 'Blue · Low',
+        colorGreen: 'Green · In Range',
+        colorOrange: 'Orange · Elevated',
+        colorRed: 'Red · High',
+        urgentTitle: 'Emergency Alert Effects',
+        urgentIntro: 'These two states are urgent, so the lamp uses dramatic animations; just like other alerts in Do Not Disturb, press the function button (BOOT) to snooze once noticed:',
+        urgentLowTitle: 'Urgent Low Alert',
+        urgentLowDesc: 'Triggers an intense purple double-pulse heartbeat flash to break through ambient lighting so you treat low glucose right away.',
+        urgentHighTitle: 'Urgent High Alert',
+        urgentHighDesc: 'Breaks out of single colors into a vivid 45° rainbow aurora flow across the full panel, arrow, or digits so you notice high glucose immediately.',
+        extraNote: 'Other states: soft white breathing if no new data arrives for 10+ minutes (check CGM/Wi-Fi); white chasing dot in setup mode.',
+        sceneTitle: 'Do Not Disturb',
+        sceneDesc: 'Stays dark when in range and lights up only for high or low glucose (digits by day, optional vivid full-panel solid color at night).',
+        daySnoozeLabel: 'Button snooze duration',
+        min10: '10 minutes',
+        min15: '15 minutes (recommended)',
+        min15Plain: '15 minutes',
+        min30: '30 minutes',
+        min30Default: '30 minutes (default)',
+        min45: '45 minutes',
+        min60: '60 minutes',
+        daySnoozeHint: 'Lights up automatically for high (≥ 10.0 mmol/L / ≥ 180 mg/dL) or low (< 3.9 mmol/L / < 70 mg/dL) glucose. Short-press function button (BOOT) to snooze; press when dark to peek for 1 minute (press again to turn off).',
+        nightTitle: 'Night DND (vivid full-panel solid color)',
+        nightDesc: 'Stays completely dark in range; switches to a clear full-panel solid color for high or low glucose so you can tell the color across a dark room.',
+        nightStartLabel: 'Night starts',
+        nightEndLabel: 'Night ends',
+        nightSnoozeLabel: 'Night snooze duration',
+        nightSnoozeHint: 'Short-press the function button (BOOT) to snooze after treating; press again anytime to cancel snooze.',
         or: 'or',
         validate: 'Validate connection',
         validating: 'Validating…',
         save: 'Save & restart',
-        bootHint: 'During normal operation, hold BOOT until the LEDs change to a white chase to return to this page.',
+        bootHint: 'Short-press function button (BOOT) to switch styles in always-on mode, or to snooze / peek for 1 min in Do Not Disturb. Hold 5s to reopen setup.',
         projectLink: 'Suger RGB open source · GitHub',
         disclaimerTitle: 'IMPORTANT',
-        disclaimerText: 'Suger RGB is an open-source, community-based DIY project. It is not supported by any company and is not officially approved or regulated for diabetes therapy. You are responsible for building and running the device and use it at your own risk.',
-        connecting: 'Connecting to Wi-Fi and reading Nightscout. This usually takes a few seconds.',
-        configLoadFailed: 'Could not load the current settings: {error}',
-        restoreAutoFailed: 'Could not restore automatic display: {error}',
-        effectStatusFailed: 'Could not read the current light status: {error}',
-        effectPreviewFailed: 'Could not preview the light effect: {error}',
+        disclaimerText: 'Suger RGB is an open-source, community-based DIY project. It is not officially approved or regulated for diabetes therapy. Use at your own risk.',
+        connecting: 'Connecting to Wi-Fi and reading YOYI / Nightscout…',
+        configLoadFailed: 'Could not load settings: {error}',
         justNow: 'just now',
         minutesAgo: '{minutes} min ago',
         latestRecord: 'latest record received',
-        validationSuccess: 'Nightscout connected\n{mmol} mmol/L ({sgv} mg/dL)\nLatest data: {age}\nTrend: {direction}',
-        staleWarning: 'The latest data is over 10 minutes old. The lamp will show a white breathing effect after saving.',
-        saveSuccess: 'Settings saved. The device is restarting and will reconnect to your Wi-Fi.',
+        validationSuccess: 'YOYI / Nightscout connected\n{mmol} mmol/L ({sgv} mg/dL)\nLatest data: {age}\nTrend: {direction}',
+        staleWarning: 'Data is over 10 minutes old. The lamp will show white breathing after saving.',
+        saveSuccess: 'Settings saved. Restarting and reconnecting to Wi-Fi.',
         directionDoubleUp: 'Rising fast ⇈',
         directionSingleUp: 'Rising ↑',
         directionFortyFiveUp: 'Rising slowly ↗',
@@ -383,42 +507,37 @@
         directionDoubleDown: 'Falling fast ⇊',
         directionUnknown: 'Unknown',
         error_invalid_request: 'Invalid request.',
-        error_incomplete_config: 'Please complete the required setup fields.',
-        error_ssid_invalid: 'The Wi-Fi name is empty or longer than 32 bytes.',
-        error_wifi_password_too_long: 'The Wi-Fi password is too long.',
-        error_led_count_invalid: 'The number of LEDs must be between 1 and 128.',
-        error_effect_params_incomplete: 'The effect settings are incomplete.',
-        error_effect_unknown: 'Unknown light effect.',
-        error_preview_glucose_invalid: 'Preview glucose must be between 20 and 600 mg/dL.',
-        error_effect_speed_invalid: 'Effect speed must be between 1 and 100.',
-        error_validation_expired: 'The settings changed. Please validate again.',
-        error_save_failed: 'Could not save the settings.',
-        error_wifi_invalid: 'The Wi-Fi settings are invalid.',
-        error_wifi_start_failed: 'Could not start the Wi-Fi connection.',
+        error_incomplete_config: 'Please fill in all required fields.',
+        error_ssid_invalid: 'Wi-Fi name is empty or too long.',
+        error_wifi_password_too_long: 'Wi-Fi password is too long.',
+        error_validation_expired: 'Settings changed. Please validate again.',
+        error_save_failed: 'Could not save settings.',
+        error_wifi_invalid: 'Invalid Wi-Fi settings.',
+        error_wifi_start_failed: 'Could not start Wi-Fi.',
         error_wifi_password_wrong: 'Incorrect Wi-Fi password.',
-        error_wifi_not_found: 'This Wi-Fi network could not be found.',
-        error_wifi_timeout: 'The Wi-Fi connection timed out.',
-        error_nightscout_request_create_failed: 'Could not create the HTTPS request.',
-        error_nightscout_connect_failed: 'Could not connect to Nightscout. Check the domain and HTTPS certificate.',
-        error_nightscout_network_failed: 'The Nightscout request timed out or the network failed.',
-        error_nightscout_anonymous_denied: 'This Nightscout site does not allow anonymous access (HTTP 401/403).',
-        error_nightscout_api_not_found: 'The address is reachable, but the Nightscout API was not found.',
-        error_nightscout_http: 'Nightscout returned HTTP {status}.',
-        error_nightscout_address_too_long: 'The Nightscout address is too long.',
-        error_nightscout_status_time_missing: 'The Nightscout status API did not return serverTimeEpoch.',
-        error_nightscout_server_time_invalid: 'Nightscout returned an invalid server time.',
-        error_nightscout_address_required: 'Enter a Nightscout address.',
-        error_nightscout_https_only: 'This version supports HTTPS addresses only.',
-        error_nightscout_address_parts_invalid: 'The address cannot contain parameters, fragments, or account information.',
-        error_nightscout_address_invalid: 'The Nightscout address format is invalid.',
-        error_nightscout_host_required: 'The Nightscout domain cannot be empty.',
-        error_nightscout_request_failed: 'The Nightscout request failed.',
-        error_nightscout_response_too_large: 'The Nightscout response is too large.',
-        error_nightscout_data_invalid: 'The response is not valid Nightscout data.',
-        error_nightscout_no_data: 'Nightscout does not currently have glucose data.',
-        error_nightscout_fields_missing: 'The glucose record is missing a valid sgv or date field.',
-        error_nightscout_data_time_invalid: 'The Nightscout glucose timestamp is invalid.',
-        error_nightscout_record_in_future: 'The glucose record is later than the Nightscout server time.',
+        error_wifi_not_found: 'Wi-Fi network not found.',
+        error_wifi_timeout: 'Wi-Fi connection timed out.',
+        error_nightscout_request_create_failed: 'Could not create HTTPS request.',
+        error_nightscout_connect_failed: 'Connection failed. Check domain and HTTPS certificate.',
+        error_nightscout_network_failed: 'Request timed out or network failed.',
+        error_nightscout_anonymous_denied: 'Anonymous read not allowed; paste a ?token= link (HTTP 401/403).',
+        error_nightscout_api_not_found: 'Compatible API not found at this address.',
+        error_nightscout_http: 'Server returned HTTP {status}.',
+        error_nightscout_address_too_long: 'Address is too long.',
+        error_nightscout_status_time_missing: 'Status API did not return serverTimeEpoch.',
+        error_nightscout_server_time_invalid: 'Invalid server time.',
+        error_nightscout_address_required: 'Enter a YOYI / Nightscout address.',
+        error_nightscout_https_only: 'HTTPS addresses only.',
+        error_nightscout_address_parts_invalid: 'Only ?token= query parameter is supported.',
+        error_nightscout_address_invalid: 'Invalid address format.',
+        error_nightscout_host_required: 'Domain cannot be empty.',
+        error_nightscout_request_failed: 'Request failed.',
+        error_nightscout_response_too_large: 'Response too large.',
+        error_nightscout_data_invalid: 'Invalid glucose payload.',
+        error_nightscout_no_data: 'No glucose data available.',
+        error_nightscout_fields_missing: 'Missing sgv or date field.',
+        error_nightscout_data_time_invalid: 'Invalid timestamp.',
+        error_nightscout_record_in_future: 'Record timestamp is ahead of server time.',
         error_request_failed: 'Request failed.'
       }
     };
@@ -428,58 +547,296 @@
     const validateButton = $('validate');
     const saveButton = $('save');
     const result = $('result');
-    const demoError = $('demoError');
     const languageToggle = $('languageToggle');
-    const ledCountInput = $('ledCount');
-    const ledCountMin = Number(ledCountInput.min);
-    const ledCountMax = Number(ledCountInput.max);
     const languageStorageKey = 'sugerRgbLanguage';
-    const savedLanguage = (() => {
-      try {
-        return localStorage.getItem(languageStorageKey);
-      } catch (_) {
-        return null;
-      }
-    })();
+    const savedLanguage = (() => { try { return localStorage.getItem(languageStorageKey); } catch (_) { return null; } })();
     const browserLanguage = (navigator.languages && navigator.languages[0]) || navigator.language || '';
     let currentLanguage = savedLanguage === 'zh' || savedLanguage === 'en'
       ? savedLanguage
       : (browserLanguage.toLowerCase().startsWith('zh') ? 'zh' : 'en');
     let validationNonce = '';
-    let demoGlucose = 100;
-    let demoPreviewActive = false;
     let configured = false;
     let validating = false;
     let resultState = null;
-    let demoErrorState = null;
 
-    document.querySelectorAll('.info-button').forEach((button) => {
-      button.addEventListener('click', async () => {
-        const panel = $(button.getAttribute('aria-controls'));
-        const expanded = button.getAttribute('aria-expanded') === 'true';
-        button.setAttribute('aria-expanded', String(!expanded));
-        panel.hidden = expanded;
-        if (panel.id === 'trendInfo' && expanded) await stopDemo();
+    // 8x8 Pixel 实时动态样式预览引擎（与固件字模、6x6 箭头和动效像素级一致）
+    const FONT_3X5 = {
+      '0': [7,5,5,5,7], '1': [2,6,2,2,7], '2': [7,1,7,4,7], '3': [7,1,7,1,7], '4': [5,5,7,1,1],
+      '5': [7,4,7,1,7], '6': [7,4,7,5,7], '7': [7,1,2,2,2], '8': [7,5,7,5,7], '9': [7,5,7,1,7]
+    };
+    const ARROWS = {
+      flat: [0x00,0x08,0x0C,0x7E,0x7E,0x0C,0x08,0x00],
+      up:   [0x00,0x18,0x3C,0x7E,0x18,0x18,0x18,0x00],
+      down: [0x00,0x18,0x18,0x18,0x7E,0x3C,0x18,0x00]
+    };
+    const matrixCells = [];
+    const matrixEl = $('styleMatrix');
+    for (let i = 0; i < 64; i++) {
+      const cell = document.createElement('div');
+      cell.className = 'px';
+      matrixEl.appendChild(cell);
+      matrixCells.push(cell);
+    }
+
+    let previewStyle = 2;
+    let previewSceneIdx = 0;
+    let previewSceneStart = Date.now();
+
+    function rainbowRgb(pos) {
+      let p = 255 - (pos & 255);
+      if (p < 85) return [255 - p * 3, 0, p * 3];
+      if (p < 170) { p -= 85; return [0, p * 3, 255 - p * 3]; }
+      p -= 170;
+      return [p * 3, 255 - p * 3, 0];
+    }
+
+    function scaleRgb(rgb, k) {
+      return [Math.round(rgb[0] * k), Math.round(rgb[1] * k), Math.round(rgb[2] * k)];
+    }
+
+    function doublePulse(now) {
+      const p = (now % 1150) / 1150;
+      if (p < 0.23) return Math.sin((p / 0.23) * Math.PI);
+      if (p >= 0.29 && p < 0.52) return Math.sin(((p - 0.29) / 0.23) * Math.PI);
+      return 0;
+    }
+
+    function getPreviewScenes() {
+      const style = previewStyle;
+      const isMgdl = $('unitMode').value === '2';
+      if (style === 0) {
+        return [
+          { type: 'amb_flat', dur: 2200, key: 'pAmbFlat', dot: '#00e65c' },
+          { type: 'amb_up',   dur: 2800, key: 'pAmbUp',   dot: '#ff6a00' },
+          { type: 'amb_down', dur: 2800, key: 'pAmbDown', dot: '#1a6bff' }
+        ];
+      }
+      if (style === 1) {
+        return [
+          { type: 'arr_flat', dur: 2100, key: 'pArrFlat', dot: '#00e65c' },
+          { type: 'arr_up',   dur: 2600, key: 'pArrUp',   dot: '#ff6a00' },
+          { type: 'arr_down', dur: 2600, key: 'pArrDown', dot: '#1a6bff' }
+        ];
+      }
+      if (isMgdl) {
+        return [
+          { type: 'dig_static_mgdl', dur: 2500, key: 'pDigStaticMgdl', dot: '#00e65c' },
+          { type: 'dig_scroll', text: '186', color: [255, 42, 42], dur: 4100, key: 'pDigScrollMgdl', dot: '#ff2424' }
+        ];
+      }
+      return [
+        { type: 'dig_static_mmol', dur: 2500, key: 'pDigStaticMmol', dot: '#00e65c' },
+        { type: 'dig_scroll', text: '12.4', color: [255, 42, 42], dur: 4300, key: 'pDigScrollMmol', dot: '#ff2424' }
+      ];
+    }
+
+    function buildTextColumns(str) {
+      const cols = [];
+      for (let i = 0; i < str.length; i++) {
+        const ch = str[i];
+        if (ch === '.') {
+          cols.push(0x10);
+        } else if (FONT_3X5[ch]) {
+          const g = FONT_3X5[ch];
+          for (let c = 0; c < 3; c++) {
+            let bits = 0;
+            for (let r = 0; r < 5; r++) {
+              if (g[r] & (1 << (2 - c))) bits |= (1 << r);
+            }
+            cols.push(bits);
+          }
+        }
+        if (i < str.length - 1) cols.push(0);
+      }
+      return cols;
+    }
+
+    function updatePreviewMeta() {
+      const style = previewStyle;
+      const scenes = getPreviewScenes();
+      if (previewSceneIdx >= scenes.length) previewSceneIdx = 0;
+      const sc = scenes[previewSceneIdx];
+      $('previewTagText').textContent = t(sc.key);
+      $('previewTagDot').style.background = sc.dot;
+      $('previewTagDot').style.color = sc.dot.startsWith('#') ? sc.dot : '#8dc5ff';
+      $('previewDesc').textContent = t('styleDesc' + style);
+      const dotsEl = $('previewDots');
+      if (dotsEl.childElementCount !== scenes.length) {
+        dotsEl.innerHTML = scenes.map(() => '<span></span>').join('');
+      }
+      Array.from(dotsEl.children).forEach((el, idx) => el.classList.toggle('active', idx === previewSceneIdx));
+    }
+
+    function resetStylePreview(nextIdx = 0) {
+      previewSceneIdx = nextIdx;
+      previewSceneStart = Date.now();
+      updatePreviewMeta();
+      renderPreviewFrame();
+    }
+
+    function renderPreviewFrame() {
+      if (document.hidden) return;
+      const now = Date.now();
+      const scenes = getPreviewScenes();
+      if (previewSceneIdx >= scenes.length) previewSceneIdx = 0;
+      let sc = scenes[previewSceneIdx];
+      let elapsed = now - previewSceneStart;
+      if (elapsed >= sc.dur) {
+        previewSceneIdx = (previewSceneIdx + 1) % scenes.length;
+        previewSceneStart = now;
+        sc = scenes[previewSceneIdx];
+        elapsed = 0;
+        updatePreviewMeta();
+      }
+
+      const buf = new Array(64).fill(null);
+      const setPx = (x, y, rgb) => { if (x >= 0 && x < 8 && y >= 0 && y < 8) buf[y * 8 + x] = rgb; };
+      const drawGlyph3x5 = (ch, ox, oy, rgb) => {
+        const g = FONT_3X5[ch];
+        if (!g) return;
+        for (let r = 0; r < 5; r++) {
+          for (let c = 0; c < 3; c++) {
+            if (g[r] & (1 << (2 - c))) setPx(ox + c, oy + r, rgb);
+          }
+        }
+      };
+
+      const phase = Math.floor(now / 16) & 255;
+      const dp = doublePulse(now);
+      if (sc.type === 'amb_flat') {
+        const c = [0, 224, 92];
+        for (let i = 0; i < 64; i++) buf[i] = c;
+      } else if (sc.type === 'amb_up') {
+        const center = 8.5 - ((now % 1400) / 1400) * 10;
+        for (let y = 0; y < 8; y++) {
+          const d = Math.abs(y - center);
+          const k = d < 2.2 ? (0.3 + 0.7 * (0.5 + 0.5 * Math.cos((d / 2.2) * Math.PI))) : 0.3;
+          const c = scaleRgb([255, 106, 0], k);
+          for (let x = 0; x < 8; x++) setPx(x, y, c);
+        }
+      } else if (sc.type === 'amb_down') {
+        const center = -1.5 + ((now % 1400) / 1400) * 10;
+        for (let y = 0; y < 8; y++) {
+          const d = Math.abs(y - center);
+          const k = d < 1.9 ? (1 - 0.9 * (0.5 + 0.5 * Math.cos((d / 1.9) * Math.PI))) : 1;
+          const c = scaleRgb([26, 115, 255], k);
+          for (let x = 0; x < 8; x++) setPx(x, y, c);
+        }
+      } else if (sc.type === 'amb_low') {
+        const c = scaleRgb([176, 36, 255], 0.2 + 0.8 * dp);
+        for (let i = 0; i < 64; i++) buf[i] = c;
+      } else if (sc.type === 'amb_high') {
+        for (let y = 0; y < 8; y++) {
+          for (let x = 0; x < 8; x++) setPx(x, y, rainbowRgb((x * 16 + y * 16 - phase) & 255));
+        }
+      } else if (sc.type.startsWith('arr_')) {
+        const mask = sc.type === 'arr_flat' ? ARROWS.flat : ((sc.type === 'arr_down' || sc.type === 'arr_low') ? ARROWS.down : ARROWS.up);
+        const wavePos = ((now % 1350) / 1350) * 11 - 2;
+        for (let y = 0; y < 8; y++) {
+          for (let x = 0; x < 8; x++) {
+            if (!(mask[y] & (1 << (7 - x)))) continue;
+            if (sc.type === 'arr_flat') {
+              setPx(x, y, [0, 232, 95]);
+            } else if (sc.type === 'arr_up') {
+              const d = Math.abs((7 - y) - wavePos);
+              const k = d < 2.2 ? (0.42 + 0.58 * (1 - d / 2.2)) : 0.42;
+              setPx(x, y, scaleRgb([255, 106, 0], k));
+            } else if (sc.type === 'arr_down') {
+              const d = Math.abs(y - wavePos);
+              const k = d < 2.2 ? (0.42 + 0.58 * (1 - d / 2.2)) : 0.42;
+              setPx(x, y, scaleRgb([26, 115, 255], k));
+            } else if (sc.type === 'arr_low') {
+              setPx(x, y, scaleRgb([176, 36, 255], 0.26 + 0.74 * dp));
+            } else {
+              setPx(x, y, rainbowRgb((x * 18 + y * 18 - phase) & 255));
+            }
+          }
+        }
+      } else if (sc.type === 'dig_static_mmol') {
+        const c = [0, 232, 95];
+        drawGlyph3x5('5', 0, 1, c);
+        setPx(3, 6, c);
+        drawGlyph3x5('6', 5, 2, c);
+      } else if (sc.type === 'dig_low_mmol') {
+        const c = scaleRgb([176, 36, 255], 0.28 + 0.72 * dp);
+        drawGlyph3x5('3', 0, 1, c);
+        setPx(3, 6, c);
+        drawGlyph3x5('1', 5, 2, c);
+      } else if (sc.type === 'dig_static_mgdl') {
+        const c = [0, 232, 95];
+        drawGlyph3x5('9', 0, 1, c);
+        drawGlyph3x5('8', 4, 1, c);
+      } else if (sc.type === 'dig_low_mgdl') {
+        const c = scaleRgb([176, 36, 255], 0.28 + 0.72 * dp);
+        drawGlyph3x5('5', 0, 1, c);
+        drawGlyph3x5('5', 4, 1, c);
+      } else if (sc.type === 'dig_scroll') {
+        const cols = buildTextColumns(sc.text);
+        const total = cols.length + 7;
+        const step = Math.floor(elapsed / 210) % total;
+        const offset = step - 5;
+        for (let x = 0; x < 8; x++) {
+          const ci = x + offset;
+          if (ci < 0 || ci >= cols.length) continue;
+          const bits = cols[ci];
+          for (let r = 0; r < 5; r++) {
+            if (bits & (1 << r)) {
+              const y = r + 1;
+              const rgb = sc.rainbow ? rainbowRgb((x * 18 + y * 18 - phase) & 255) : sc.color;
+              setPx(x, y, rgb);
+            }
+          }
+        }
+      }
+
+      for (let i = 0; i < 64; i++) {
+        const px = buf[i];
+        const el = matrixCells[i];
+        if (!px) {
+          el.style.backgroundColor = '#252c36';
+          el.style.boxShadow = 'none';
+        } else {
+          const css = `rgb(${px[0]},${px[1]},${px[2]})`;
+          el.style.backgroundColor = css;
+          el.style.boxShadow = `0 0 6px rgba(${px[0]},${px[1]},${px[2]},0.72)`;
+        }
+      }
+    }
+
+    $('stylePreview').addEventListener('click', () => {
+      const scenes = getPreviewScenes();
+      resetStylePreview((previewSceneIdx + 1) % scenes.length);
+    });
+    document.querySelectorAll('.style-tab').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        previewStyle = Number(btn.dataset.style);
+        document.querySelectorAll('.style-tab').forEach((b) => b.classList.toggle('active', b === btn));
+        resetStylePreview(0);
       });
+    });
+    $('unitMode').addEventListener('change', () => resetStylePreview(0));
+
+    function syncSceneVisibility() {
+      const sceneOn = $('sceneEnabled').checked;
+      $('sceneBody').hidden = !sceneOn;
+      $('nightBody').hidden = !$('nightEnabled').checked;
+    }
+
+    ['sceneEnabled', 'nightEnabled'].forEach((id) => {
+      $(id).addEventListener('change', syncSceneVisibility);
     });
 
     function t(key, params = {}) {
-      const dictionary = translations[currentLanguage];
-      const fallback = translations.zh;
-      const template = Object.prototype.hasOwnProperty.call(dictionary, key)
-        ? dictionary[key]
-        : (fallback[key] || key);
+      const dict = translations[currentLanguage];
+      const template = Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : (translations.zh[key] || key);
       return template.replace(/\{(\w+)\}/g, (_, name) => String(params[name] ?? ''));
     }
 
     function directionText(direction) {
       const keys = {
-        DoubleUp: 'directionDoubleUp',
-        SingleUp: 'directionSingleUp',
-        FortyFiveUp: 'directionFortyFiveUp',
-        Flat: 'directionFlat',
-        FortyFiveDown: 'directionFortyFiveDown',
-        SingleDown: 'directionSingleDown',
+        DoubleUp: 'directionDoubleUp', SingleUp: 'directionSingleUp',
+        FortyFiveUp: 'directionFortyFiveUp', Flat: 'directionFlat',
+        FortyFiveDown: 'directionFortyFiveDown', SingleDown: 'directionSingleDown',
         DoubleDown: 'directionDoubleDown'
       };
       return t(keys[direction] || 'directionUnknown');
@@ -498,18 +855,11 @@
       if (Object.prototype.hasOwnProperty.call(translations[currentLanguage], key)) {
         return t(key, {status: details.status || '?'});
       }
-      return currentLanguage === 'zh' && details.message
-        ? details.message
-        : t('error_request_failed');
+      return currentLanguage === 'zh' && details.message ? details.message : t('error_request_failed');
     }
 
     function renderResult() {
-      if (!resultState) {
-        result.className = '';
-        result.textContent = '';
-        return;
-      }
-
+      if (!resultState) { result.className = ''; result.textContent = ''; return; }
       result.className = resultState.kind;
       if (resultState.type === 'validation') {
         const data = resultState.data;
@@ -517,10 +867,7 @@
           ? (data.ageMinutes === 0 ? t('justNow') : t('minutesAgo', {minutes: data.ageMinutes}))
           : t('latestRecord');
         let message = t('validationSuccess', {
-          mmol: (data.sgv / 18).toFixed(1),
-          sgv: data.sgv,
-          age,
-          direction: directionText(data.direction)
+          mmol: (data.sgv / 18).toFixed(1), sgv: data.sgv, age, direction: directionText(data.direction)
         });
         if (data.stale) message += '\n\n' + t('staleWarning');
         result.textContent = message;
@@ -528,97 +875,37 @@
       }
       if (resultState.type === 'error') {
         const message = localizedError(resultState.error);
-        result.textContent = resultState.prefixKey
-          ? t(resultState.prefixKey, {error: message})
-          : message;
+        result.textContent = resultState.prefixKey ? t(resultState.prefixKey, {error: message}) : message;
         return;
       }
       result.textContent = t(resultState.key, resultState.params);
     }
 
-    function showResultMessage(kind, key, params = {}) {
-      resultState = {type: 'message', kind, key, params};
-      renderResult();
-    }
-
-    function showResultError(error, prefixKey = '') {
-      resultState = {type: 'error', kind: 'error', error: errorDetails(error), prefixKey};
-      renderResult();
-    }
-
-    function showValidationResult(data) {
-      resultState = {type: 'validation', kind: data.stale ? 'warn' : 'ok', data};
-      renderResult();
-    }
-
-    function renderDemoError() {
-      if (!demoErrorState) {
-        demoError.textContent = '';
-        demoError.classList.remove('visible');
-        return;
-      }
-      demoError.textContent = t(demoErrorState.prefixKey, {
-        error: localizedError(demoErrorState.error)
-      });
-      demoError.classList.add('visible');
-    }
-
-    function clearDemoError() {
-      demoErrorState = null;
-      renderDemoError();
-    }
-
-    function setDemoError(prefixKey, error) {
-      demoErrorState = {prefixKey, error: errorDetails(error)};
-      renderDemoError();
-    }
-
-    function updatePasswordHint() {
-      $('passwordHint').textContent = t(configured ? 'passwordSaved' : 'passwordOpen');
-    }
+    function showResultMessage(kind, key, params = {}) { resultState = {type: 'message', kind, key, params}; renderResult(); }
+    function showResultError(error, prefixKey = '') { resultState = {type: 'error', kind: 'error', error: errorDetails(error), prefixKey}; renderResult(); }
+    function showValidationResult(data) { resultState = {type: 'validation', kind: data.stale ? 'warn' : 'ok', data}; renderResult(); }
+    function updatePasswordHint() { $('passwordHint').textContent = t(configured ? 'passwordSaved' : 'passwordOpen'); }
 
     function applyLanguage() {
       document.documentElement.lang = currentLanguage === 'zh' ? 'zh-CN' : 'en';
       document.title = t('pageTitle');
-      document.querySelectorAll('[data-i18n]').forEach((element) => {
-        element.textContent = t(element.dataset.i18n);
-      });
-      document.querySelectorAll('[data-i18n-aria-label]').forEach((element) => {
-        element.setAttribute('aria-label', t(element.dataset.i18nAriaLabel));
-      });
+      document.querySelectorAll('[data-i18n]').forEach((el) => { el.textContent = t(el.dataset.i18n); });
+      document.querySelectorAll('[data-i18n-aria-label]').forEach((el) => { el.setAttribute('aria-label', t(el.dataset.i18nAriaLabel)); });
       languageToggle.textContent = t('languageButton');
       languageToggle.setAttribute('aria-label', t('languageButtonLabel'));
       validateButton.textContent = validating ? t('validating') : t('validate');
       updatePasswordHint();
+      updatePreviewMeta();
       renderResult();
-      renderDemoError();
     }
 
     function setLanguage(language) {
       currentLanguage = language;
-      try {
-        localStorage.setItem(languageStorageKey, language);
-      } catch (_) {
-        // Captive portal browsers may block local storage; the page still works.
-      }
+      try { localStorage.setItem(languageStorageKey, language); } catch (_) {}
       applyLanguage();
     }
 
-    function invalidate() {
-      validationNonce = '';
-      saveButton.disabled = true;
-    }
-
-    function limitLedCountInput() {
-      if (ledCountInput.value === '') return;
-      const value = Number(ledCountInput.value);
-      if (!Number.isFinite(value)) {
-        ledCountInput.value = '';
-        return;
-      }
-      ledCountInput.value = String(Math.min(ledCountMax,
-        Math.max(ledCountMin, Math.trunc(value))));
-    }
+    function invalidate() { validationNonce = ''; saveButton.disabled = true; }
 
     async function api(path, body) {
       const response = await fetch(path, {
@@ -628,9 +915,7 @@
         cache: 'no-store'
       });
       let data;
-      try {
-        data = await response.json();
-      } catch (_) {
+      try { data = await response.json(); } catch (_) {
         const error = new Error('Invalid JSON response');
         error.apiCode = 'request_failed';
         throw error;
@@ -644,13 +929,31 @@
       return data;
     }
 
+    function minsToTimeStr(mins) {
+      const m = ((Number(mins) || 0) % 1440 + 1440) % 1440;
+      return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0');
+    }
+
+    function timeStrToMins(str, fallback) {
+      if (!str || !/^\d{2}:\d{2}$/.test(str)) return fallback;
+      const [h, m] = str.split(':').map(Number);
+      return (h >= 0 && h < 24 && m >= 0 && m < 60) ? (h * 60 + m) : fallback;
+    }
+
     async function loadConfig() {
       try {
         const data = await api('/api/config');
         $('ssid').value = data.ssid || '';
         $('nightscout').value = data.nightscout || '';
-        $('ledCount').value = data.ledCount || 30;
-        $('dynamicTrend').checked = data.dynamicTrend !== false;
+        if (Number.isInteger(data.unitMode)) $('unitMode').value = String(data.unitMode);
+        $('sceneEnabled').checked = data.sceneEnabled === true;
+        if (Number.isInteger(data.daySnoozeMin)) $('daySnoozeMin').value = String(data.daySnoozeMin);
+        $('nightEnabled').checked = data.nightEnabled !== false;
+        if (Number.isInteger(data.nightStartMin)) $('nightStart').value = minsToTimeStr(data.nightStartMin);
+        if (Number.isInteger(data.nightEndMin)) $('nightEnd').value = minsToTimeStr(data.nightEndMin);
+        if (Number.isInteger(data.nightSnoozeMin)) $('nightSnoozeMin').value = String(data.nightSnoozeMin);
+        syncSceneVisibility();
+        resetStylePreview(0);
         configured = data.configured === true;
         updatePasswordHint();
       } catch (error) {
@@ -658,105 +961,15 @@
       }
     }
 
-    function glucoseColor(glucose) {
-      if (glucose < 63) return '#9600DC';
-      if (glucose < 80) return '#0023FF';
-      if (glucose < 153) return '#00FF00';
-      if (glucose < 180) return '#FF4B00';
-      return '#FF0000';
-    }
-
-    function clearDemoSelection() {
-      document.querySelectorAll('.demo-choice').forEach((button) => {
-        button.classList.remove('active');
-      });
-    }
-
-    function setDemoColor(status) {
-      const liveGlucose = Number(status.liveGlucose);
-      demoGlucose = status.hasLiveGlucose && liveGlucose >= 60 && liveGlucose < 270
-        ? liveGlucose
-        : 100;
-      const color = glucoseColor(demoGlucose);
-      document.querySelectorAll('.demo-arrow').forEach((button) => {
-        button.style.setProperty('--trend-color', color);
-      });
-    }
-
-    async function stopDemo() {
-      clearDemoSelection();
-      clearDemoError();
-      demoPreviewActive = false;
-      try {
-        await api('/api/effects', {active: false});
-      } catch (error) {
-        setDemoError('restoreAutoFailed', error);
-      }
-    }
-
-    async function initializeDemo() {
-      try {
-        const status = await api('/api/effects');
-        setDemoColor(status);
-        if (status.active) await api('/api/effects', {active: false});
-      } catch (error) {
-        setDemoError('effectStatusFailed', error);
-      }
-
-      if (location.hash === '#trendInfo' || location.hash === '#trendDemo') {
-        const infoButton = document.querySelector('[aria-controls="trendInfo"]');
-        infoButton.setAttribute('aria-expanded', 'true');
-        $('trendInfo').hidden = false;
-      }
-    }
-
-    document.querySelectorAll('.demo-choice').forEach((button) => {
-      button.addEventListener('click', async () => {
-        clearDemoError();
-        try {
-          const status = await api('/api/effects', {
-            active: true,
-            effect: Number(button.dataset.effect),
-            glucose: button.dataset.glucose ? Number(button.dataset.glucose) : demoGlucose,
-            speed: Number(button.dataset.speed),
-            reverse: button.dataset.reverse === 'true'
-          });
-          setDemoColor(status);
-          demoPreviewActive = true;
-          clearDemoSelection();
-          button.classList.add('active');
-        } catch (error) {
-          setDemoError('effectPreviewFailed', error);
-        }
-      });
-    });
-
-    window.addEventListener('pagehide', () => {
-      if (!demoPreviewActive || typeof navigator.sendBeacon !== 'function') return;
-      const payload = new Blob([JSON.stringify({active: false})], {
-        type: 'application/json'
-      });
-      navigator.sendBeacon('/api/effects', payload);
-    });
-
-    ledCountInput.addEventListener('beforeinput', (event) => {
-      if (event.data && /\D/.test(event.data)) event.preventDefault();
-    });
-    ledCountInput.addEventListener('input', limitLedCountInput);
     form.addEventListener('input', invalidate);
+    form.addEventListener('change', invalidate);
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
       invalidate();
       const ssid = $('ssid').value.trim();
       const nightscout = $('nightscout').value.trim();
-      const ledCount = Number($('ledCount').value);
       if (!ssid || !nightscout) {
         showResultMessage('error', 'error_incomplete_config');
-        return;
-      }
-      if (!Number.isInteger(ledCount) ||
-          ledCount < ledCountMin || ledCount > ledCountMax) {
-        showResultMessage('error', 'error_led_count_invalid');
         return;
       }
 
@@ -769,8 +982,14 @@
           ssid,
           password: $('password').value,
           nightscout,
-          ledCount,
-          dynamicTrend: $('dynamicTrend').checked
+          unitMode: Number($('unitMode').value),
+          sceneEnabled: $('sceneEnabled').checked,
+          daySnoozeMin: Number($('daySnoozeMin').value),
+          nightEnabled: $('nightEnabled').checked,
+          nightStartMin: timeStrToMins($('nightStart').value, 22 * 60 + 30),
+          nightEndMin: timeStrToMins($('nightEnd').value, 7 * 60 + 30),
+          nightSnoozeMin: Number($('nightSnoozeMin').value),
+          tzOffsetMin: -new Date().getTimezoneOffset()
         });
         validationNonce = data.nonce;
         $('nightscout').value = data.baseUrl;
@@ -798,13 +1017,13 @@
       }
     });
 
-    languageToggle.addEventListener('click', () => {
-      setLanguage(currentLanguage === 'zh' ? 'en' : 'zh');
-    });
+    languageToggle.addEventListener('click', () => setLanguage(currentLanguage === 'zh' ? 'en' : 'zh'));
 
     applyLanguage();
+    syncSceneVisibility();
+    resetStylePreview(0);
+    setInterval(renderPreviewFrame, 70);
     loadConfig();
-    initializeDemo();
   </script>
 </body>
 </html>

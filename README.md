@@ -1,124 +1,257 @@
 <p align="center">
-  <img src="assets/suger-rgb-logo.svg" width="520" alt="Suger RGB">
+  <img src="assets/suger-rgb-logo.svg" width="460" alt="Suger RGB">
 </p>
 
-<h1 align="center">Suger RGB</h1>
+<h1 align="center">Suger RGB v2.0</h1>
 
-## ⚠️ DO NOT USE ESP32-C3 SUPER MINI — USE ESP32-C3 PRO MINI
-
-> [!WARNING]
-> **Do not buy or use an ESP32-C3 Super Mini (SuperMini) for this project.** These boards may have unreliable Wi-Fi, an undiscoverable setup hotspot, or failed Wi-Fi setup. A successful firmware flash does not guarantee working Wi-Fi.
->
-> These issues occurred during this project's testing and were resolved by switching to an **ESP32-C3 Pro Mini**. **Choose the ESP32-C3 Pro Mini for this project.**
-
-<p align="center">Turn Nightscout glucose and trend data into light you can understand at a glance.</p>
-
-> [!TIP]
-> ### ☁️ No Nightscout yet? Start in the cloud. Bring it to light.
->
-> Try my other open-source project, [Nightscout for Cloudflare](https://github.com/sid-luo/nightscout-for-cloudflare): powered by Cloudflare, **ready to deploy in minutes**, and **completely free (no credit card required)**. **All your data stays under your control**, with no need to buy a server or configure MongoDB. Once it is set up, connect Suger RGB to bring your glucose levels and trends into the light around you.
->
-> **[Explore the project →](https://github.com/sid-luo/nightscout-for-cloudflare)** · **[Deploy in your browser →](https://nscf.sidluo.com)**
+<p align="center">
+  Turn YOYI / Nightscout glucose and trend data into an 8×8 pixel desk lamp you can read at a glance.
+</p>
 
 <p align="center">
   <strong>English</strong> · <a href="README.zh-CN.md">简体中文</a>
 </p>
 
 <p align="center">
-  <a href="https://rgb.sidluo.com/installer/"><strong>Web installer</strong></a>
-  · <a href="https://rgb.sidluo.com/demo/"><strong>Effect demo</strong></a>
-  · <a href="docs/GUIDE.en.md"><strong>Full guide</strong></a>
+  <a href="https://rgb.sidluo.com/installer/"><strong>⚡ Web Installer</strong></a>
+  · <a href="https://hiyoyi.com"><strong>☁️ YOYI (Free Nightscout Alternative)</strong></a>
+  · <a href="docs/GUIDE.en.md"><strong>📖 Full Guide</strong></a>
 </p>
 
-Suger RGB is an open-source glucose indicator built with an ESP32-C3 Pro Mini, WS2812B LEDs, and Nightscout. It reads the latest glucose value once per minute, uses color for the glucose range, and changes the light effect with the glucose trend.
+<p align="center">
+  <img src="docs/assets/photos/lit-style-ambient-and-mgdl.jpg" width="880" alt="Suger RGB 2.0 real hardware photo: black enclosure in Full Ambient mode and white enclosure in Smart Pixel Digits mode (98 mg/dL)">
+</p>
 
-This project aims to provide a low-cost way to help observe glucose trends. Search for `esp32-c3-mini-pro` and `ws2812b` on AliExpress, and you'll find plenty of affordable options. My skills are limited, and I don't currently have a 3D-printable model of my own. I only have one downloaded from [here](https://makerworld.com/zh/models/2008412-case-for-esp32-c3-pro-mini-esp32-c3fh4#profileId-2163305), which just about works for an LED strip. I'd appreciate support from more experienced makers.
+---
 
-When using a CGM, I often receive an alert only after my glucose has already gone high or low. After years of managing my glucose, I believe that seeing glucose trends “passively” is a very important part of the process. By the time I receive an alert from the CGM app, it may already be too late. Noticing changes in the light out of the corner of my eye can help me intervene earlier and try to avoid high or low glucose.
+Suger RGB is an open-source, ultra-low-cost desktop glucose indicator lamp built with an **ESP32-C3 Pro Mini**, an **8×8 WS2812B flexible LED matrix (64 pixels)**, and a **3D-printed tilted desk enclosure**. You can source all core electronics for **under $10**, and flash the firmware right from your browser—no IDE or coding required.
 
-![LED strip scenes: computer desk, living room, and kitchen](docs/assets/scenarios/led-strip-scenes.en.png)
+With a CGM app, alerts often arrive only after glucose has already gone too high or too low. From years of managing diabetes, “passively” noticing glucose levels and trends makes a huge difference: catching a shift out of the corner of your eye on your desk lets you intervene early before a spike or crash happens.
 
-![LED matrix / ring and 3D-printed enclosure concepts](docs/assets/scenarios/led-matrix-ring-scenes.en.png)
+> [!TIP]
+> ### ☁️ No Nightscout yet? Pair it with [YOYI](https://hiyoyi.com)
+>
+> **[YOYI](https://hiyoyi.com)** is another open-source project by the same author—100% compatible with Nightscout APIs as a drop-in replacement. Deploy it in minutes on Cloudflare's free tier (**no server, no credit card, full ownership of your data**).
+>
+> When connected to YOYI, Suger RGB v2.0 automatically upgrades to a **real-time WebSocket link**, unlocking **remote display-style switching, Do Not Disturb / Night Mode control, lamp identification, and remote snooze** right from the web.
+>
+> **[Visit YOYI →](https://hiyoyi.com)** · **[GitHub Repository →](https://github.com/sid-luo/nightscout-for-cloudflare)**
 
 > [!IMPORTANT]
-> Suger RGB is an open-source, community-based DIY project. It is not supported by any company and is not officially approved or regulated for diabetes therapy. You are responsible for building and running the device and use it at your own risk.
+> **Not a medical device**: Suger RGB is a community-driven open-source DIY project. It is not supported by any company and is not approved or regulated for diabetes therapy. Never make treatment decisions based solely on this lamp; you are responsible for building and using it at your own risk.
+>
+> **Photosensitivity notice**: This lamp produces dynamic or flashing light during urgent low/high glucose alerts. If you have photosensitive epilepsy, migraines, or light sensitivity, use with caution and stop immediately if you feel unwell.
 
-## What it shows
+---
 
-| mmol/L | mg/dL | Color |
-| ---: | ---: | --- |
-| `<3.5` | `<63` | Purple |
-| `3.5–<4.4` | `63–79` | Blue |
-| `4.4–<8.5` | `80–152` | Green |
-| `8.5–<10` | `153–179` | Orange |
-| `≥10` | `≥180` | Red |
+## Hardware Photos
 
-The light effect changes with the Nightscout glucose trend. Open the [effect demo](https://rgb.sidluo.com/demo/) to see each glucose and arrow combination directly.
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/assets/photos/enclosure-front-duo.jpg" alt="Front view of white and black enclosures">
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/assets/photos/enclosure-rear-details.jpg" alt="Rear view of white and black enclosures">
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/assets/photos/enclosure-side-profile.jpg" alt="Side profile of white and black enclosures">
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/assets/photos/enclosure-side-front.jpg" alt="Side and front view">
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/assets/photos/lit-style-digits-mmol.jpg" alt="Lit photo: glucose digits">
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/assets/photos/lit-style-arrow.jpg" alt="Lit photo: trend arrow">
+    </td>
+  </tr>
+</table>
 
-- A white breathing light appears when no valid new reading has arrived for 10 minutes
-- The phone setup page supports Chinese, English, and live effect preview on the LEDs
-- Works with 1–128 WS2812B pixels in a strip, ring, or panel
+---
 
-## What you need
+## 🛒 Low-Cost Bill of Materials (BOM)
 
-### ⚠️ REMINDER: DO NOT BUY ESP32-C3 SUPER MINI
+### ⚠️ IMPORTANT: Do NOT Buy ESP32-C3 Super Mini — Use ESP32-C3 Pro Mini
 
-**Buy an ESP32-C3 Pro Mini. Super Mini boards may have Wi-Fi problems; do not use them for this project.**
+> [!WARNING]
+> **Do not buy or use an ESP32-C3 Super Mini (typically the short black board) for this project.** In testing, Super Mini boards frequently suffer from weak Wi-Fi, an undiscoverable setup hotspot, or failed connections even after a successful flash.
+>
+> **Choose the blue 16-pin ESP32-C3 Pro Mini (with ceramic antenna & external antenna pad).** Both firmware reliability and the enclosure fit are built around this board.
 
-| Part | Requirement |
+| Part | Specification | Est. Cost |
+| --- | --- | --- |
+| **Controller** | **ESP32-C3 Pro Mini** (blue 16-pin board, 4 MB Flash) | A few dollars |
+| **LED Matrix** | **WS2812B 8×8 flexible LED matrix** (5V, 64× 5050 pixels, with JST-SM 3-pin black connector) | A few dollars |
+| **3D Enclosure** | **Requires 2 filament colors: White + Black (or dark)** — see print guide below | Minimal filament cost |
+| **Cable & Power** | USB-C **data** cable (for flashing) + 5V / 2A USB power adapter | Any spare charger |
+| **Network & Data** | 2.4 GHz Wi-Fi + [YOYI](https://hiyoyi.com) (free Nightscout alternative) or Nightscout | Free |
+
+*Both core electronics parts can easily be sourced for **under $10 total** on AliExpress—make sure to pick the exact variants below:*
+
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/assets/hardware/bom-ws2812b-8x8-panel.jpg" alt="Affordable 8x8 WS2812B flexible matrix panel reference">
+      <br><sub>1. 8×8 WS2812B flexible LED matrix (with JST-SM 3-pin black connector)</sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/assets/hardware/bom-esp32-c3-pro-mini.jpg" alt="Affordable ESP32-C3 Pro Mini blue 16P board reference">
+      <br><sub>2. ESP32-C3 Pro Mini (select the blue 16P Pro Mini, not the black SuperMini)</sub>
+    </td>
+  </tr>
+</table>
+
+<details>
+<summary>View ESP32-C3 Pro Mini front &amp; back reference photo</summary>
+
+<p align="center">
+  <img src="docs/assets/hardware/esp32-c3-pro-mini-front-back.png" width="680" alt="ESP32-C3 Pro Mini front and back photo">
+  <br><sub>Front on the left (BOOT / RST buttons &amp; ceramic antenna), back solder pads on the right</sub>
+</p>
+
+</details>
+
+---
+
+## ✨ What's New in v2.0
+
+### 1. Three Always-On Display Styles (One-Click Switch)
+
+In always-on mode, **short-press the rear function button (BOOT)** to cycle between 3 built-in styles (automatically saved):
+
+| Style | Description |
 | --- | --- |
-| Controller | ESP32-C3 Pro Mini |
-| LEDs | WS2812B strip, ring, or panel with 1–128 pixels |
-| USB | A USB data cable and 5 V / 2 A power source |
-| Network | 2.4 GHz Wi-Fi and an anonymously readable Nightscout site |
+| **Smart Pixel Digits** *(Default)* | Displays the exact glucose reading on the 8×8 matrix—crisp static layout for short numbers and blur-free smooth scroll for wider values. Supports `mmol/L`, `mg/dL`, or auto-detection from YOYI / Nightscout |
+| **Minimal Trend Arrow** | Centered 6×6 trend arrow (`→` / `↗` / `↑` / `↘` / `↓`): calm when steady, with directional flowing waves when rising or falling |
+| **Full Ambient Lamp** | Soft 8×8 ambient glow: solid color when steady, upward brightness wave when rising, and downward chase when falling |
 
-![ESP32-C3 Pro Mini — front and back](docs/assets/hardware/esp32-c3-pro-mini-front-back.png)
+### 2. Five Glucose Color Zones & Emergency Alerts
 
-Original board photo: front on the left, back on the right.
+Every display style (including Night DND) maps glucose to the same 5 color ranges:
 
-**Optional board enclosure**: [Original STL (body + lid)](docs/models/esp32-c3-pro-mini/Case_ESP32-C3_PRO_MINI_V01.stl) · [Body only](docs/models/esp32-c3-pro-mini/Case_ESP32-C3_PRO_MINI_V01_Body.stl) · [Lid only](docs/models/esp32-c3-pro-mini/Case_ESP32-C3_PRO_MINI_V01_Lid.stl). If your printing service does not accept the combined file, upload the body and lid separately. See the [model notes](docs/models/esp32-c3-pro-mini/README.en.md) for the designer, source, and license.
+| mmol/L | mg/dL | Color | Meaning |
+| ---: | ---: | --- | --- |
+| `< 3.5` | `< 63` | 🟣 Purple | Urgent Low |
+| `3.5–<4.4` | `63–79` | 🔵 Blue | Low |
+| `4.4–<8.5` | `80–152` | 🟢 Green | In Range |
+| `8.5–<10.0` | `153–179` | 🟠 Orange | Elevated |
+| `≥ 10.0` | `≥ 180` | 🔴 Red | High |
 
-## Wiring
+- **Urgent Low Alert** (`< 3.3 mmol/L` / `< 60 mg/dL`): intense **purple double-pulse heartbeat flash** to break through room lighting immediately.
+- **Urgent High Alert** (`≥ 15.0 mmol/L` / `≥ 270 mg/dL`): vivid **45° rainbow aurora flow** across the panel, arrow, or digits.
+- **Stale Data** (no valid reading for 10+ minutes): soft **white breathing** to prompt checking your CGM or Wi-Fi.
+- **Setup Mode**: low-brightness white chasing dot.
 
-![ESP32-C3 Pro Mini GPIO4 to WS2812B DIN wiring](docs/assets/hardware/pro-mini-ws2812b-wiring.en.png)
+### 3. Do Not Disturb, Night Mode & Button Controls
 
-The wiring diagram shows the **back of the board with USB at the top**. Connect **5V → 5V, GND → GND, GPIO4 → DIN**. Follow the labels on your actual strip; pad order can vary.
+Enable **Do Not Disturb** from the phone setup page (or remotely via YOYI):
+
+- **Dark when in range**: stays completely off during normal readings and lights up automatically only for **low (`< 3.9 mmol/L` / `< 70 mg/dL`)** or **high (`≥ 10.0 mmol/L` / `≥ 180 mg/dL`)** glucose.
+- **Night DND** *(default `22:30–07:30`)*: switches high/low alerts to a **vivid full-panel solid color** so you can tell your general range at a glance from a distance—even without glasses in the dark.
+
+| Function Button (BOOT) Action | Always-On Mode | Do Not Disturb Mode |
+| --- | --- | --- |
+| **Short press** | Cycle through the 3 display styles & save | Snooze an active alert (default 15 min day / 30 min night), or peek for 1 min when dark |
+| **Hold 5 seconds** | Enter phone setup mode (white chasing dot) | Enter phone setup mode (white chasing dot) |
+| **Hold 5 seconds again in setup** | Clear saved Wi-Fi & cloud URL (keeps display preferences) | Same as left |
+
+---
+
+## 🔌 Simple 3-Wire Soldering (Diagram + Real Photo)
+
+Connect the 3 wires from the **input side (`DIN`)** of the 8×8 matrix (or its matching JST-SM 3-pin black pigtail) to the ESP32-C3 Pro Mini:
+
+<p align="center">
+  <img src="docs/assets/hardware/pro-mini-jst-sm-wiring.en.png" width="760" alt="ESP32-C3 Pro Mini to JST-SM 3-Pin wiring diagram (back view, USB at top)">
+</p>
+
+> Diagram shows the **back of the board with USB at the top**. Wire colors can vary by supplier—always verify the `5V / DIN / GND` markings on your LED matrix and connect the data wire to **`DIN` (input)**, never `DOUT`.
 
 ```text
-ESP32-C3 Pro Mini          WS2812B
+ESP32-C3 Pro Mini          WS2812B 8×8 Matrix (JST-SM 3-Pin Input)
 
-5V    -------------------- 5V
-GND   -------------------- GND
-GPIO4 -------------------> DIN
+5V    -------------------- Red   · +5V Power
+GPIO4 -------------------> Green · DIN Data Signal
+GND   -------------------- White · Ground
 ```
 
-Connect the data wire to `DIN`, not `DOUT`.
+**Real soldering photo reference (Red `5V` · White `GND` · Green `GPIO4`):**
 
-![Board wiring close-up](docs/assets/hardware/photos/pro-mini-wiring-closeup.svg)
+<p align="center">
+  <img src="docs/assets/hardware/pro-mini-wiring-real.jpg" width="620" alt="Real close-up photo of 3 wires soldered to ESP32-C3 Pro Mini">
+</p>
 
-## Get started
+---
 
-1. Connect the three wires above, then connect the ESP32-C3 Pro Mini over USB.
-2. Open the [web installer](https://rgb.sidluo.com/installer/) in desktop Chrome or Edge and install the firmware.
-3. Join the open `Suger-RGB-XXXX` Wi-Fi network on your phone.
-4. Enter home Wi-Fi, the Nightscout address, and the LED count, then validate and save.
-5. After restarting, the device reads Nightscout and displays the light automatically.
+## 🖨️ 3D-Printed Enclosure (Important: 2 Filament Colors Required)
 
-**Phone setup page**
+All enclosure files, Bambu `.3mf` profiles, and assembly notes live in the repository:
 
-<img src="docs/assets/tutorial/phone/02-setup-form.en.png" alt="English setup page on a phone" width="420">
+- **[Open 3D Enclosure Models &amp; Print Guide →](docs/models/matrix8x8-enclosure/README.en.md)**
 
-To change the setup later, hold the board's BOOT button for about five seconds. See the [full user guide](docs/GUIDE.en.md) for every step and troubleshooting.
+If you use a **Bambu Lab printer**, you can open our `.3mf` project files directly in Bambu Studio and print right away.
 
-## Documentation
+> [!IMPORTANT]
+> ### 🎨 Must-Read Before Printing: Two Filament Colors Are Required (White + Black / Dark)
+>
+> Regardless of whether you build the **white** or **black** version of the lamp, the two optical parts **cannot** share the same color:
+> 1. **Front diffuser sheet MUST be printed in white filament** so light diffuses evenly and cleanly.
+> 2. **Internal 8×8 pixel baffle grid MUST be printed in black (or dark) filament** to prevent light bleed between adjacent pixels.
+>
+> In practice:
+> - **For a white enclosure**: print the main shell, covers, and **diffuser sheet** in **white**, and print the **8×8 baffle grid** separately in **black (or dark)** filament.
+> - **For a black enclosure**: print the main shell, covers, and **8×8 baffle grid** in **black**, and print the **diffuser sheet** separately in **white** filament.
 
-- [Full user guide](docs/GUIDE.en.md)
-- [Interactive effect demo](https://rgb.sidluo.com/demo/)
+<p align="center">
+  <img src="docs/assets/printing/pei-baffle-and-diffuser.jpg" width="760" alt="Black 8x8 pixel baffle grid and white diffuser sheet on a textured PEI build plate next to a lit lamp">
+  <br><sub>Two essential optical parts on a textured PEI plate: black 8×8 anti-bleed grid (left) + white diffuser sheet (right)</sub>
+</p>
 
-## License and credits
+<table>
+  <tr>
+    <td width="50%" align="center">
+      <img src="docs/assets/printing/bambu-plate-white.jpg" alt="Bambu Studio white filament build plate layout">
+      <br><sub>Bambu 3MF white plate: white shell, covers &amp; <b>white diffuser sheet</b></sub>
+    </td>
+    <td width="50%" align="center">
+      <img src="docs/assets/printing/bambu-plate-black.jpg" alt="Bambu Studio black filament build plate layout">
+      <br><sub>Bambu 3MF black plate: black shell, covers &amp; <b>black 8×8 baffle grid</b></sub>
+    </td>
+  </tr>
+</table>
 
-Suger RGB is released under the [GNU GPL v3.0 or later](LICENSE). Some effects are adapted from MIT-licensed [WLED v0.14.4](https://github.com/wled/WLED/tree/v0.14.4). See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for complete source and copyright notices.
+---
 
-The board enclosure model is by Mattia Carli. The original and split STL files are separately licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+## 🚀 Get Started in 5 Steps
 
-Thanks to the [Nightscout](https://nightscout.github.io/) community, the WLED project, and every open-source contributor.
+1. **Solder 3 wires**: With USB unplugged, connect `5V`, `GND`, and `GPIO4 → DIN` as shown above.
+2. **Flash in your browser**: Connect the ESP32-C3 Pro Mini with a USB-C data cable, open the **[Suger RGB Web Installer](https://rgb.sidluo.com/installer/)** in desktop Chrome, Edge, or the latest Firefox, click **Connect and install**, and select the serial port.
+3. **Join the setup hotspot**: Once flashed, the matrix shows a dim white chasing dot. Join the open `Suger-RGB-XXXX` Wi-Fi network on your phone (if the setup page does not pop up automatically, visit `http://192.168.4.1/`).
+4. **Configure Wi-Fi & data source**: Enter your 2.4 GHz Wi-Fi and your **YOYI** or **Nightscout** URL (paste the dedicated `?token=` link for privacy mode or YOYI remote control), click **Validate connection**, and click **Save & restart**.
+5. **Assemble & enjoy**: Fit the 8×8 matrix, black baffle grid, white diffuser, and board into the 3D-printed enclosure, plug in 5V USB power, and press the rear button anytime to switch display styles.
+
+> Need help with USB ports or Windows drivers? See **[Installation &amp; Flashing Troubleshooting](docs/INSTALL.en.md)**. For detailed setup and FAQ, see the **[Full User Guide](docs/GUIDE.en.md)**.
+
+---
+
+## 📚 Documentation & Links
+
+- [Web Firmware Installer (v2.0.0)](https://rgb.sidluo.com/installer/)
+- [YOYI (Free Nightscout Alternative)](https://hiyoyi.com)
+- [3D-Printed Enclosure & Print Guide](docs/models/matrix8x8-enclosure/README.en.md)
+- [Full User Guide](docs/GUIDE.en.md)
+- [Flashing, Manual esptool & Building from Source](docs/INSTALL.en.md)
+
+---
+
+## 📄 License & Credits
+
+Suger RGB firmware and documentation are released under the [GNU GPL v3.0 or later](LICENSE). Selected light effects are adapted from MIT-licensed [WLED v0.14.4](https://github.com/wled/WLED/tree/v0.14.4); see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for complete notices.
+
+Thanks to the [Nightscout](https://nightscout.github.io/) community, the WLED project, and everyone building open-source diabetes tools.

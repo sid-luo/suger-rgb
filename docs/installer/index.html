@@ -59,6 +59,7 @@
 
       .hero { padding: 24px 0 34px; text-align: center; }
       .product-line { display: inline-flex; align-items: center; gap: 9px; margin: 0; color: #aeb5c0; font-size: 14px; }
+      .version-pill { padding: 2px 8px; border: 1px solid #2d3440; border-radius: 999px; background: #12161d; color: #cfd6e0; font: 600 12px/1.35 ui-monospace, SFMono-Regular, Menlo, monospace; }
       .leds { display: inline-flex; gap: 5px; }
       .led { width: 8px; height: 8px; border-radius: 50%; }
       .led.blue { background: var(--blue); box-shadow: 0 0 12px #315cff; }
@@ -93,6 +94,10 @@
       .step h2 { margin: 4px 0 7px; font-size: 18px; line-height: 1.25; }
       .step p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.65; }
       .flash-hint { display: block; margin-top: 3px; }
+      .board-warn { display: block; margin-top: 6px; color: #eab96c; font-size: 13px; line-height: 1.55; }
+      .setup-yoyi { display: block; margin-top: 6px; color: #8c96a4; font-size: 13px; line-height: 1.6; }
+      .inline-link { color: #d6e4ff; text-decoration: underline; text-underline-offset: 3px; }
+      .inline-link:hover { color: #ffffff; }
       .device { color: #e7eaf0; font-weight: 700; }
       code { padding: 2px 7px; color: #eef1f5; background: #08090b; border: 1px solid #2e333b; border-radius: 6px; }
 
@@ -168,8 +173,9 @@
         <p class="product-line">
           <span class="leds" aria-hidden="true"><span class="led blue"></span><span class="led green"></span><span class="led red"></span></span>
           <span data-i18n="installerLabel">网页安装器</span>
+          <span class="version-pill">v2.0.0</span>
         </p>
-        <p class="lead" data-i18n="lead">插上开发板，选择串口，直接写入固件。</p>
+        <p class="lead" data-i18n="lead">插上开发板，选择串口，一键写入最新固件。</p>
       </section>
 
       <section class="installer" aria-label="Suger RGB firmware installer">
@@ -179,7 +185,10 @@
             <span class="step-number" aria-hidden="true">1</span>
             <div>
               <h2 data-i18n="connectTitle">连接开发板</h2>
-              <p><span data-i18n="connectText">用支持数据传输的 USB 线连接</span> <span class="device">ESP32-C3 Pro Mini</span><span data-i18n="sentenceEnd">。</span></p>
+              <p>
+                <span data-i18n="connectText">用支持数据传输的 USB 线连接</span> <span class="device">ESP32-C3 Pro Mini</span><span data-i18n="sentenceEnd">。</span>
+                <span class="board-warn" data-i18n="boardWarn">请勿使用 ESP32-C3 Super Mini（存在 Wi-Fi 兼容性问题）。</span>
+              </p>
             </div>
           </section>
 
@@ -206,8 +215,12 @@
           <section class="step">
             <span class="step-number" aria-hidden="true">3</span>
             <div>
-              <h2 data-i18n="setupTitle">重新配网</h2>
-              <p><span data-i18n="setupText">写入完成后，连接无密码热点</span> <code>Suger-RGB-XXXX</code> <span data-i18n="setupTail">完成设置。</span></p>
+              <h2 data-i18n="setupTitle">连接并配网</h2>
+              <p>
+                <span data-i18n="setupText">写入完成后，手机连接无密码热点</span> <code>Suger-RGB-XXXX</code><span data-i18n="setupMid">，填写 Wi-Fi 与</span>
+                <a class="inline-link" href="https://hiyoyi.com" target="_blank" rel="noopener noreferrer">YOYI</a> / <span data-i18n="setupTail">Nightscout 地址即可使用。</span>
+                <span class="setup-yoyi" data-i18n="setupYoyi">接入 YOYI 后，可直接在其网页中实时远程切换显示样式与勿扰模式。</span>
+              </p>
             </div>
           </section>
         </div>
@@ -219,7 +232,7 @@
           <p data-i18n="bootIntro">多数情况是数据线问题，请按顺序尝试：</p>
           <ol>
             <li data-i18n="bootCable">换一根能让手机和电脑互传照片或文件的 USB 数据线；只能充电的线不会出现串口。</li>
-            <li data-i18n="bootMode">拔掉开发板，按住板上的 BOOT 键，再插入 USB；等待两秒后松开 BOOT，然后重新点击安装。</li>
+            <li data-i18n="bootMode">拔掉开发板，按住板上的功能键 (BOOT)，再插入 USB；等待两秒后松开，然后重新点击安装。</li>
             <li data-i18n="bootApps">最后，关闭可能占用串口的软件，例如 Arduino IDE、PlatformIO 或串口调试工具。如果你不知道这些是什么，通常说明你没有打开它们，可以跳过这一步。</li>
           </ol>
           <p class="driver-note">
@@ -237,6 +250,7 @@
 
       <footer>
         <a href="https://github.com/sid-luo/suger-rgb" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://hiyoyi.com" target="_blank" rel="noopener noreferrer">YOYI</a>
         <a href="../demo/" data-i18n="demo">灯效演示</a>
         <a id="guideLink" href="https://github.com/sid-luo/suger-rgb/blob/main/docs/INSTALL.md" data-i18n="guide">完整安装说明</a>
       </footer>
@@ -246,17 +260,19 @@
       const copy = {
         zh: {
           documentTitle: 'Suger RGB · 网页安装器', switchLanguage: '切换为英文', switchLabel: 'EN',
-          installerLabel: '网页安装器', lead: '插上开发板，选择串口，直接写入固件。',
+          installerLabel: '网页安装器', lead: '插上开发板，选择串口，一键写入最新固件。',
           connectTitle: '连接开发板', connectText: '用支持数据传输的 USB 线连接', sentenceEnd: '。',
+          boardWarn: '请勿使用 ESP32-C3 Super Mini（存在 Wi-Fi 兼容性问题）。',
           flashTitle: '写入固件', flashText: '点击下面的按钮，选择刚刚出现的串口。', flashHint: '如果不确定是哪个，可以通过多次插拔来确认。', installButton: '连接设备并安装',
           unsupported: '请使用桌面版 Chrome、Edge 或最新版 Firefox 打开此页面。',
           notAllowed: '安装器必须通过 HTTPS 或 localhost 打开。',
           eraseNote: '刷写会清除旧固件和已保存的配网信息。', downloadButton: '下载完整 BIN', checksum: 'SHA256 校验值',
-          setupTitle: '重新配网', setupText: '写入完成后，连接无密码热点', setupTail: '完成设置。',
+          setupTitle: '连接并配网', setupText: '写入完成后，手机连接无密码热点', setupMid: '，填写 Wi-Fi 与', setupTail: 'Nightscout 地址即可使用。',
+          setupYoyi: '接入 YOYI 后，可直接在其网页中实时远程切换显示样式与勿扰模式。',
           bootTitle: '串口没有出现？',
           bootIntro: '多数情况是数据线问题，请按顺序尝试：',
           bootCable: '换一根能让手机和电脑互传照片或文件的 USB 数据线；只能充电的线不会出现串口。',
-          bootMode: '拔掉开发板，按住板上的 BOOT 键，再插入 USB；等待两秒后松开 BOOT，然后重新点击安装。',
+          bootMode: '拔掉开发板，按住板上的功能键 (BOOT)，再插入 USB；等待两秒后松开，然后重新点击安装。',
           bootApps: '最后，关闭可能占用串口的软件，例如 Arduino IDE、PlatformIO 或串口调试工具。如果你不知道这些是什么，通常说明你没有打开它们，可以跳过这一步。',
           driverTitle: '系统与驱动',
           driverText: 'macOS 无需手动安装驱动；Windows 10/11 联网时通常会自动安装。若设备管理器中出现两个 USB JTAG/serial debug unit，且“端口（COM 和 LPT）”下没有 USB 串行设备（COMx），说明驱动没有正确安装。',
@@ -267,17 +283,19 @@
         },
         en: {
           documentTitle: 'Suger RGB · Web Installer', switchLanguage: 'Switch to Chinese', switchLabel: '中文',
-          installerLabel: 'Web installer', lead: 'Plug in the board, choose its port, and flash the firmware.',
+          installerLabel: 'Web installer', lead: 'Plug in the board, choose its port, and flash the latest firmware.',
           connectTitle: 'Connect the board', connectText: 'Use a USB data cable to connect your', sentenceEnd: '.',
+          boardWarn: 'Do not use ESP32-C3 Super Mini (known Wi-Fi compatibility issues).',
           flashTitle: 'Flash the firmware', flashText: 'Select the serial port that just appeared.', flashHint: 'If you are not sure which one it is, reconnect the board a few times to confirm.', installButton: 'Connect and install',
           unsupported: 'Open this page in desktop Chrome, Edge, or the latest Firefox.',
           notAllowed: 'The installer must be opened over HTTPS or localhost.',
           eraseNote: 'Flashing erases the previous firmware and saved setup.', downloadButton: 'Download full BIN', checksum: 'SHA256 checksum',
-          setupTitle: 'Set up again', setupText: 'When flashing finishes, join the open', setupTail: 'network to finish setup.',
+          setupTitle: 'Connect and set up', setupText: 'When flashing finishes, join the open', setupMid: 'hotspot and enter your Wi-Fi and', setupTail: 'Nightscout URL.',
+          setupYoyi: 'With YOYI connected, you can switch display styles and Do Not Disturb remotely anytime.',
           bootTitle: 'Serial port missing?',
           bootIntro: 'The cable is the most common cause. Try these steps in order:',
           bootCable: 'Try a USB cable that can transfer photos or files between a phone and computer. A charge-only cable will not expose a serial port.',
-          bootMode: 'Unplug the board, hold its BOOT button, and reconnect USB. Wait two seconds, release BOOT, then click install again.',
+          bootMode: 'Unplug the board, hold the function button (BOOT), and reconnect USB. Wait two seconds, release it, then click install again.',
           bootApps: 'Finally, close apps that may be using the serial port, such as Arduino IDE, PlatformIO, or a serial monitor. If those names mean nothing to you, you probably are not running them and can skip this step.',
           driverTitle: 'System and driver',
           driverText: 'macOS requires no manual driver. Windows 10/11 normally installs it automatically when online. If Device Manager shows two USB JTAG/serial debug unit entries and no USB Serial Device (COMx) under Ports, the driver was not installed correctly.',

@@ -1,8 +1,11 @@
 build/
+build-variants/
 managed_components/
 sdkconfig
 sdkconfig.old
 dependencies.lock
 .DS_Store
 *.log
-
+.wrangler/
+.playwright-cli/
+output/
