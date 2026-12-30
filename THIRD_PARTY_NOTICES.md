@@ -1,18 +1,5 @@
 # Third-party notices
 
-## ESP32-C3 Pro Mini enclosure
-
-The three STL files in `docs/models/esp32-c3-pro-mini/` are based on **Case for ESP32-C3 PRO MINI ESP32-C3FH4** by [Mattia Carli](https://makerworld.com/zh/@MattiaCarli).
-
-Source: [MakerWorld model 2008412, print profile 2163305](https://makerworld.com/zh/models/2008412-case-for-esp32-c3-pro-mini-esp32-c3fh4#profileId-2163305)
-
-License: [Creative Commons Attribution–NonCommercial–ShareAlike 4.0 International (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/). This license applies to the enclosure models independently of the project's software GPL license.
-
-- `Case_ESP32-C3_PRO_MINI_V01.stl`: original combined body and lid, renamed without changing file contents.
-- `Case_ESP32-C3_PRO_MINI_V01_Body.stl` and `Case_ESP32-C3_PRO_MINI_V01_Lid.stl`: separated by the Suger RGB maintainer and repositioned so each part is centered on X/Y with its base at Z=0. No scaling or enclosure geometry changes.
-
-The split files are shared under the same CC BY-NC-SA 4.0 license. Retain attribution, the source and license links, and the description of changes when redistributing these models.
-
 ## Inter typeface
 
 The `su` and `e` vector outlines in the Suger RGB logo are derived from Inter ExtraBold with optical size 32 and weight 800. The firmware does not ship the complete font binary.

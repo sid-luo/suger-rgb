@@ -14,8 +14,9 @@
 
 <p align="center">
   <a href="https://rgb.sidluo.com/installer/"><strong>⚡ 网页一键安装</strong></a>
-  · <a href="https://hiyoyi.com"><strong>☁️ YOYI（免费 Nightscout 替代品）</strong></a>
-  · <a href="docs/GUIDE.md"><strong>📖 详细教程</strong></a>
+  · <a href="hardware/README.zh-CN.md"><strong>🖨️ 3D 打印外壳</strong></a>
+  · <a href="https://www.youtube.com/watch?v=kxLT320B2RE"><strong>▶️ 视频教程</strong></a>
+  · <a href="https://hiyoyi.com"><strong>☁️ YOYI</strong></a>
 </p>
 
 <p align="center">
@@ -193,8 +194,8 @@ GND   -------------------- 白线 · GND（电源负极）
 
 外壳采用纯 3D 打印卡扣结构（免螺丝、免胶水、免外购亚克力板），提供**拓竹直打 `.3mf`**（已预设参数）与**通用 `.stl`** 两套文件：
 
-- **拓竹直打 `.3mf`**：[全套 5 件双盘工程](docs/models/matrix8x8-enclosure/bambu-3mf/all-5-parts-dual-plate.3mf) · [黑色 4 件套](docs/models/matrix8x8-enclosure/bambu-3mf/black-4-parts.3mf) · [白色 4 件套](docs/models/matrix8x8-enclosure/bambu-3mf/white-4-parts.3mf) · [白色透光板单件](docs/models/matrix8x8-enclosure/bambu-3mf/single-parts/03-diffuser-white.3mf) · [黑色栅格单件](docs/models/matrix8x8-enclosure/bambu-3mf/single-parts/02-light-grid-black.3mf)
-- **全部文件（含小热床分件与通用 STL）**：**[进入 3D 外壳模型目录与打印说明 →](docs/models/matrix8x8-enclosure/README.md)**
+- **拓竹直打 `.3mf`**：[全套 5 件双盘工程](hardware/bambu-3mf/all-5-parts-dual-plate.3mf) · [黑色 4 件套](hardware/bambu-3mf/black-4-parts.3mf) · [白色 4 件套](hardware/bambu-3mf/white-4-parts.3mf) · [白色透光板单件](hardware/bambu-3mf/single-parts/03-diffuser-white.3mf) · [黑色栅格单件](hardware/bambu-3mf/single-parts/02-light-grid-black.3mf)
+- **全部文件（含小热床分件与通用 STL）**：**[进入 `hardware/` 3D 外壳模型目录与打印说明 →](hardware/README.zh-CN.md)**
 
 > [!IMPORTANT]
 > ### 🎨 打印前必看：必须准备「白色 + 黑色（或深色）」两种颜色耗材！
@@ -235,17 +236,17 @@ GND   -------------------- 白线 · GND（电源负极）
 4. **填写 Wi-Fi 与数据源**：输入 2.4 GHz Wi-Fi 与你的 **YOYI** 或 **Nightscout** 地址（启用隐私模式或 YOYI 远程控灯时直接粘贴带 `?token=` 的专用链接），点击“验证连接”确认读到真实血糖后点击“保存并重启”。
 5. **装壳上桌**：将 8×8 软灯板、黑色栅格、白色透光板与主板装入 3D 打印外壳，插上 5V 电源即可自动亮灯工作！
 
-> 刷机遇到串口不显示或驱动问题，请参阅 **[网页安装与刷写排查](docs/INSTALL.md)**；完整配网说明与常见问题请参阅 **[详细使用教程](docs/GUIDE.md)**。
+> 刷机遇到串口不显示、驱动问题或需要手动烧录，请参阅 **[网页安装与刷写排查](docs/INSTALL.md)**。
 
 ---
 
 ## 📚 相关文档与链接
 
+- [3 分钟制作与配置视频教程](https://www.youtube.com/watch?v=kxLT320B2RE)
 - [网页一键安装器 (v2.0.0)](https://rgb.sidluo.com/installer/)
-- [YOYI（免费 Nightscout 替代品）](https://hiyoyi.com)
-- [3D 打印外壳文件与打印说明](docs/models/matrix8x8-enclosure/README.md)
-- [详细使用教程](docs/GUIDE.md)
+- [3D 打印外壳文件与打印说明 (`hardware/`)](hardware/README.zh-CN.md)
 - [网页安装、手动烧录与源码编译](docs/INSTALL.md)
+- [YOYI（免费 Nightscout 替代品）](https://hiyoyi.com)
 
 ---
 

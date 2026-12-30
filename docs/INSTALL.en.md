@@ -40,7 +40,7 @@ On first boot, the LEDs show a low-brightness white chase and the board creates 
 
 1. Join that network from a phone;
 2. wait for the captive page, or open `http://192.168.4.1/`;
-3. enter home Wi-Fi, the Nightscout address, and pixel count;
+3. enter your 2.4 GHz home Wi-Fi and your YOYI or Nightscout URL;
 4. validate a real glucose reading and save.
 
 The device restarts and closes the setup page after saving. Its LAN address does not expose an administration page during normal operation. To change settings later, physically hold BOOT for about five seconds.

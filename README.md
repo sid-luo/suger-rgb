@@ -14,8 +14,9 @@
 
 <p align="center">
   <a href="https://rgb.sidluo.com/installer/"><strong>⚡ Web Installer</strong></a>
-  · <a href="https://hiyoyi.com"><strong>☁️ YOYI (Free Nightscout Alternative)</strong></a>
-  · <a href="docs/GUIDE.en.md"><strong>📖 Full Guide</strong></a>
+  · <a href="hardware/README.md"><strong>🖨️ 3D Print Files</strong></a>
+  · <a href="https://www.youtube.com/watch?v=kxLT320B2RE"><strong>▶️ Video Guide</strong></a>
+  · <a href="https://hiyoyi.com"><strong>☁️ YOYI</strong></a>
 </p>
 
 <p align="center">
@@ -193,8 +194,8 @@ GND   -------------------- White · Ground
 
 Snap-fit 3D-printed case (no screws, no glue, no external acrylic diffuser), available as **Bambu Studio `.3mf`** (pre-configured) and **universal `.stl`**:
 
-- **Bambu `.3mf` quick download**: [All 5 Parts Dual-Plate](docs/models/matrix8x8-enclosure/bambu-3mf/all-5-parts-dual-plate.3mf) · [Black 4 Parts](docs/models/matrix8x8-enclosure/bambu-3mf/black-4-parts.3mf) · [White 4 Parts](docs/models/matrix8x8-enclosure/bambu-3mf/white-4-parts.3mf) · [White Diffuser](docs/models/matrix8x8-enclosure/bambu-3mf/single-parts/03-diffuser-white.3mf) · [Black Grid](docs/models/matrix8x8-enclosure/bambu-3mf/single-parts/02-light-grid-black.3mf)
-- **All files (including small-bed single parts & STLs)**: **[Open 3D Enclosure Models &amp; Print Guide →](docs/models/matrix8x8-enclosure/README.en.md)**
+- **Bambu `.3mf` quick download**: [All 5 Parts Dual-Plate](hardware/bambu-3mf/all-5-parts-dual-plate.3mf) · [Black 4 Parts](hardware/bambu-3mf/black-4-parts.3mf) · [White 4 Parts](hardware/bambu-3mf/white-4-parts.3mf) · [White Diffuser](hardware/bambu-3mf/single-parts/03-diffuser-white.3mf) · [Black Grid](hardware/bambu-3mf/single-parts/02-light-grid-black.3mf)
+- **All files (including small-bed single parts & STLs)**: **[Open `hardware/` 3D Enclosure Models &amp; Print Guide →](hardware/README.md)**
 
 > [!IMPORTANT]
 > ### 🎨 Must-Read Before Printing: Two Filament Colors Are Required (White + Black / Dark)
@@ -235,17 +236,17 @@ Snap-fit 3D-printed case (no screws, no glue, no external acrylic diffuser), ava
 4. **Configure Wi-Fi & data source**: Enter your 2.4 GHz Wi-Fi and your **YOYI** or **Nightscout** URL (paste the dedicated `?token=` link for privacy mode or YOYI remote control), click **Validate connection**, and click **Save & restart**.
 5. **Assemble & enjoy**: Fit the 8×8 matrix, black baffle grid, white diffuser, and board into the 3D-printed enclosure, plug in 5V USB power, and press the rear button anytime to switch display styles.
 
-> Need help with USB ports or Windows drivers? See **[Installation &amp; Flashing Troubleshooting](docs/INSTALL.en.md)**. For detailed setup and FAQ, see the **[Full User Guide](docs/GUIDE.en.md)**.
+> Need help with USB ports, Windows drivers, or manual flashing? See **[Installation &amp; Flashing Troubleshooting](docs/INSTALL.en.md)**.
 
 ---
 
 ## 📚 Documentation & Links
 
+- [Build & Setup Video (3 min)](https://www.youtube.com/watch?v=kxLT320B2RE)
 - [Web Firmware Installer (v2.0.0)](https://rgb.sidluo.com/installer/)
-- [YOYI (Free Nightscout Alternative)](https://hiyoyi.com)
-- [3D-Printed Enclosure & Print Guide](docs/models/matrix8x8-enclosure/README.en.md)
-- [Full User Guide](docs/GUIDE.en.md)
+- [3D-Printed Enclosure & Print Guide (`hardware/`)](hardware/README.md)
 - [Flashing, Manual esptool & Building from Source](docs/INSTALL.en.md)
+- [YOYI (Free Nightscout Alternative)](https://hiyoyi.com)
 
 ---
 

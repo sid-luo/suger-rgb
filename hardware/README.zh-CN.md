@@ -1,11 +1,11 @@
 # Suger RGB 2.0 · 8×8 桌面方灯 3D 打印外壳
 
-[English](README.en.md) · [返回项目首页](../../../README.zh-CN.md)
+[English](README.md) · [返回项目首页](../README.zh-CN.md)
 
 适配 `80×80 mm` 柔性 WS2812B 8×8 点阵屏 + `ESP32-C3 Pro Mini`。纯 3D 打印卡扣结构，免螺丝、免胶水、免外购亚克力柔光板。
 
 <p align="center">
-  <img src="../../assets/photos/enclosure-front-duo.jpg" width="680" alt="黑白双色 3D 打印外壳实拍">
+  <img src="../docs/assets/photos/enclosure-front-duo.jpg" width="680" alt="黑白双色 3D 打印外壳实拍">
 </p>
 
 ## 耗材配色要求（必看）
@@ -18,7 +18,7 @@
 - **做白色版**：用白色打 [`white-4-parts.3mf`](bambu-3mf/white-4-parts.3mf) + 用黑色补打 [`02-light-grid-black.3mf`](bambu-3mf/single-parts/02-light-grid-black.3mf)
 
 <p align="center">
-  <img src="../../assets/printing/pei-baffle-and-diffuser.jpg" width="680" alt="PEI 板上的黑色 8x8 栅格与白色透光板">
+  <img src="../docs/assets/printing/pei-baffle-and-diffuser.jpg" width="680" alt="PEI 板上的黑色 8x8 栅格与白色透光板">
 </p>
 
 ## 文件下载

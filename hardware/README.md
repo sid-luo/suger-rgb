@@ -1,11 +1,11 @@
 # Suger RGB 2.0 · 8×8 Desktop Lamp 3D-Printed Enclosure
 
-[简体中文](README.md) · [Back to Project Home](../../../README.md)
+[简体中文](README.zh-CN.md) · [Back to Project Home](../README.md)
 
 Fits an `80×80 mm` flexible WS2812B 8×8 LED matrix and an `ESP32-C3 Pro Mini`. Snap-fit design—no screws, no glue, and no external acrylic diffuser required.
 
 <p align="center">
-  <img src="../../assets/photos/enclosure-front-duo.jpg" width="680" alt="White and black 3D-printed enclosures">
+  <img src="../docs/assets/photos/enclosure-front-duo.jpg" width="680" alt="White and black 3D-printed enclosures">
 </p>
 
 ## Filament Color Requirement (Important)
@@ -18,7 +18,7 @@ Whether you build the white or black version, **two filament colors are required
 - **White build**: print [`white-4-parts.3mf`](bambu-3mf/white-4-parts.3mf) in white + [`02-light-grid-black.3mf`](bambu-3mf/single-parts/02-light-grid-black.3mf) in black
 
 <p align="center">
-  <img src="../../assets/printing/pei-baffle-and-diffuser.jpg" width="680" alt="Black 8x8 baffle grid and white diffuser sheet on a PEI plate">
+  <img src="../docs/assets/printing/pei-baffle-and-diffuser.jpg" width="680" alt="Black 8x8 baffle grid and white diffuser sheet on a PEI plate">
 </p>
 
 ## Downloads

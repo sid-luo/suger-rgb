@@ -20,7 +20,6 @@
 当前正式入口为：
 
 - 网页安装器：<https://rgb.sidluo.com/installer/>
-- 灯效演示：<https://rgb.sidluo.com/demo/>
 
 更新网站时，将整个 `docs/` 目录部署到网站托管服务，保持目录结构不变。
 
