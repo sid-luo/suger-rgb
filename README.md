@@ -191,11 +191,10 @@ GND   -------------------- White · Ground
 
 ## 🖨️ 3D-Printed Enclosure (Important: 2 Filament Colors Required)
 
-All enclosure files, Bambu `.3mf` profiles, and assembly notes live in the repository:
+Snap-fit 3D-printed case (no screws, no glue, no external acrylic diffuser), available as **Bambu Studio `.3mf`** (pre-configured) and **universal `.stl`**:
 
-- **[Open 3D Enclosure Models &amp; Print Guide →](docs/models/matrix8x8-enclosure/README.en.md)**
-
-If you use a **Bambu Lab printer**, you can open our `.3mf` project files directly in Bambu Studio and print right away.
+- **Bambu `.3mf` quick download**: [All 5 Parts Dual-Plate](docs/models/matrix8x8-enclosure/bambu-3mf/all-5-parts-dual-plate.3mf) · [Black 4 Parts](docs/models/matrix8x8-enclosure/bambu-3mf/black-4-parts.3mf) · [White 4 Parts](docs/models/matrix8x8-enclosure/bambu-3mf/white-4-parts.3mf) · [White Diffuser](docs/models/matrix8x8-enclosure/bambu-3mf/single-parts/03-diffuser-white.3mf) · [Black Grid](docs/models/matrix8x8-enclosure/bambu-3mf/single-parts/02-light-grid-black.3mf)
+- **All files (including small-bed single parts & STLs)**: **[Open 3D Enclosure Models &amp; Print Guide →](docs/models/matrix8x8-enclosure/README.en.md)**
 
 > [!IMPORTANT]
 > ### 🎨 Must-Read Before Printing: Two Filament Colors Are Required (White + Black / Dark)

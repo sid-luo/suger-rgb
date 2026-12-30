@@ -191,11 +191,10 @@ GND   -------------------- 白线 · GND（电源负极）
 
 ## 🖨️ 3D 打印桌面外壳（必看：双色耗材说明）
 
-本项目的 3D 打印外壳文件与详细打印说明统一收录在仓库目录：
+外壳采用纯 3D 打印卡扣结构（免螺丝、免胶水、免外购亚克力板），提供**拓竹直打 `.3mf`**（已预设参数）与**通用 `.stl`** 两套文件：
 
-- **[进入 3D 外壳模型与打印说明目录 →](docs/models/matrix8x8-enclosure/README.md)**
-
-如果你使用的是**拓竹（Bambu Lab）打印机**，可以直接打开仓库中的 `.3mf` 文件切片打印。
+- **拓竹直打 `.3mf`**：[全套 5 件双盘工程](docs/models/matrix8x8-enclosure/bambu-3mf/all-5-parts-dual-plate.3mf) · [黑色 4 件套](docs/models/matrix8x8-enclosure/bambu-3mf/black-4-parts.3mf) · [白色 4 件套](docs/models/matrix8x8-enclosure/bambu-3mf/white-4-parts.3mf) · [白色透光板单件](docs/models/matrix8x8-enclosure/bambu-3mf/single-parts/03-diffuser-white.3mf) · [黑色栅格单件](docs/models/matrix8x8-enclosure/bambu-3mf/single-parts/02-light-grid-black.3mf)
+- **全部文件（含小热床分件与通用 STL）**：**[进入 3D 外壳模型目录与打印说明 →](docs/models/matrix8x8-enclosure/README.md)**
 
 > [!IMPORTANT]
 > ### 🎨 打印前必看：必须准备「白色 + 黑色（或深色）」两种颜色耗材！
